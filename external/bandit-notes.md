@@ -69,3 +69,14 @@ Picked `tr` himself after reading the man pages of six candidate commands — th
 2. When the level says the port speaks SSL — is a TLS client reached for **deliberately**, rather than retrying the plain client and wondering why the output is garbage?
 
 Flag capture is not the criterion. Tool recall is.
+
+2026/12/08  bandit15→16 (redo) and bandit16→17 — **first session back after 49 days.** *(logged by the tutor)*
+
+**15→16 redo:** `cat /etc/bandit_pass/bandit15 | openssl s_client -connect localhost:30001 -quiet`. `openssl` is a toolbox; `s_client` is its TLS client, the encrypted version of `nc`. Don't read the `openssl` man page. Search it (`-help 2>&1 | grep connect`).
+**Login fail that wasn't:** the saved bandit16 password failed, then worked unchanged. A password field is invisible, so a stray space or double paste looks identical. Paste slowly, once, before you decide it's wrong.
+
+**16, self-served:** `nc -z localhost 31000-32000` lists only open ports (`-zv` lists all 1,001 on that server's `nc`, which is noise).
+**His own question, and the right one:** *"is there not a safer way to check if TLS is on the port?"* Don't send a credential to a service you haven't identified. → `nmap -sV -p <ports> localhost`. nmap calls TLS **`ssl/`**. `ssl/echo` just repeats you back; `ssl/unknown` on 31790 was the target, and its fingerprint showed `Wrong!\x20Please\x20enter...` (`\x20` = space).
+**Finding flags you don't know the name of:** search for what you want to find out (`grep -i service`), not the answer you hope for. Skim `--help`'s CAPITAL headings first.
+
+**The key:** 31790 returns an RSA private key. Saved to `overthewire/bandit17.key`. SSH rejected it at `0664` (others can read it). Digits are owner/group/others; 4=read, 2=write, 1=execute. **`chmod 600`, not `chmod -600`**: a leading `-` *removes* those bits, which locked him out of his own key (`Permission denied` instead of `bad permissions`).

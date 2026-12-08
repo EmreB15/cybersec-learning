@@ -2,16 +2,16 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-10-20",
- "session_count": 35,
+ "last_session": "2026-12-08",
+ "session_count": 36,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
   "conducted_by_rule": "MANDATORY — Agent tool with model=fable. The head of year is ALWAYS a Fable agent, never the teacher model. User's explicit instruction: 'make sure this is a fable agent.'",
   "cadence_days": 14,
   "established_date": "2026-07-23",
-  "last_review": "2026-10-17",
-  "next_review_due": "2026-10-31",
+  "last_review": "2026-12-08",
+  "next_review_due": "2026-12-22",
   "ordering_rule": "When next_review_due <= today, the head of year speaks to the user FIRST at Session bootstrap (bootstrap step 10) — before the teacher greets or plans. User's explicit instruction 2026-07-23: 'have my head of year talk to me before you talk to me.'",
   "review_shape": [
    "what got done this fortnight",
@@ -50,6 +50,18 @@
      "priority_3": "'not sure'"
     },
     "teacher_handoff": "Priority 1 (two sessions he closes because he is done): session 31 delivered the first half - 2 measured hours, 3 increments, 3 commits, and he closed on 'ok i got it. It all works' plus a method correction rather than on frustration. One more needed by 2026-10-31. Priority 2: ANSWERED - private repo, not public; debt closed as a decision. Priority 3: deferred one session at his request for Python; re-triggers session 32. The 'no new legislation' instruction was followed: tonight's method failure is logged against the existing one-new-concept rule, and no eighth rule was written."
+   },
+   {
+    "date": "2026-12-08",
+    "covers": "2026-10-17 -> 2026-12-08 (third review; 10-31 window missed; one review for the whole gap)",
+    "on_track": "red",
+    "summary": "RED after two ambers: four exceptional days (s31-35, ~8.6h, passcheck finished at 88 tests, loginwatch inc 11 complete at 136, first no-hint Bash, drills confirmed as the mechanism) then 49 days of zero sessions/commits/logs - the second burst-then-vanish cycle, both gaps following the most intense stretches. Named the structural gap: the programme measures everything inside a session and nothing about the days after; 'frequency over volume' (review #1) was never operationalised. Graded 10-17 priorities DONE / DECIDED-NOT-EXECUTED (sectools still no remote) / HALF. Ruled: write off the whole lapsed retest/redo queue, restart Bash at drills before inc 12, keep passcheck closed and Bandit at 16, shrink record-keeping, re-warm = typing not recap.",
+    "priorities": [
+     "TODAY, before coding, TEACHER: push sectools to a private GitHub repo with Emre's one-word consent; checkable by git remote -v.",
+     "EMRE (teacher enforces at wrap): four sessions of >=30 min by 2026-12-22, never >7 days apart; teacher asks 'which day is the next one?' at every wrap and writes the date as line 1 of the pickup note.",
+     "TEACHER, this session: pickup note <=150 words, dashboard Pickup Here <=1 screen, lapsed queue deleted not carried, Emre typing within 20 minutes of the greeting."
+    ],
+    "emre_response": "Did not disagree. 'i just want to get back into it, i want to get into things i like doing.' Wants fun, real-world-relevant work - irrelevant work stops him getting emotionally invested and becomes a chore. Named CTF and Bandit as fun ('solving problems is what i like doing'). Upcoming: a cat-monitoring sensor home lab, early 2027."
    }
   ]
  },
@@ -428,11 +440,12 @@
    ],
    "severity": "moderate",
    "stage": 0,
-   "retest_due": "2026-10-23",
+   "retest_due": null,
    "failures": 0,
    "status": "active",
    "retest_vehicle": "loginwatch increment 12 (install.sh) - more Bash, and the second of the two script challenges that complete Bash L2.",
-   "no_ceremony_note": "Do NOT narrate this weak point at him. It exists because the Tier 6 protocol requires it. Test it by having him write Bash, and say nothing unless it actually surfaces."
+   "no_ceremony_note": "Do NOT narrate this weak point at him. It exists because the Tier 6 protocol requires it. Test it by having him write Bash, and say nothing unless it actually surfaces.",
+   "retest_note": "Scheduled retest (2026-10-23) written off by head-of-year review #3, 2026-12-08. Retested by the next Bash build (inc 12), after drills."
   }
  ],
  "mastered_points": [
@@ -781,6 +794,18 @@
     3
    ],
    "note": "Tier 1 (reframe: 'you went from 5 red to 20 red, what does that tell you about where the problem is' + run it by hand and read everything) got him the ${} vs $() fix unaided. Tier 2 named the concept: redirection creates the FILE, not the DIRECTORY. Tier 3 was plain English on the two remaining problems - one line on the wrong stream, and 'a redirect diverts, it does not copy', so the report had to be read back out. He said 'got it' and shipped both edits with no further help."
+  },
+  {
+   "date": "2026-12-08",
+   "session": 36,
+   "track": "linux-cli",
+   "challenge": "Bandit 15->16 redo and 16->17",
+   "tiers_used": [
+    1,
+    2,
+    6
+   ],
+   "note": "15->16: escalated to full commands after 'lost' x3 (openssl s_client piped from /etc/bandit_pass). 16: Tier 1 on nc (he found -z), Tier 2 on nmap -sV and on chmod (digit rule taught; he computed 600 himself)."
   }
  ],
  "cross_track_links": [
@@ -999,6 +1024,15 @@
    ],
    "concept": "fail-open control flow",
    "context": "compare.sh drill measured `[` failing on a non-numeric argument: the test returned non-zero, `if` read that as false, and the else branch printed a confident verdict. A broken test and a legitimate 'no' are indistinguishable to `if` - which is the whole justification for 11b's terminal UNEXPECTED route, and the same shape as the deleted-line-6 fail-open from session 34."
+  },
+  {
+   "date": "2026-12-08",
+   "tracks": [
+    "bash",
+    "linux-cli"
+   ],
+   "concept": "echo as a service",
+   "context": "nmap SERVICE column 'echo' read via Bash's echo - a service that returns whatever you send; and \\x20 in the nmap fingerprint as hex for space, same idea as the level-12 hexdump."
   }
  ],
  "session_log": [
@@ -1570,6 +1604,18 @@
    "summary": "Increment 11 completed - 11b (four-way branch, no hints, 128 green) and 11c (timestamped report archive, Tiers 1-3, 136 green). Opened with three TYPED drill scripts per the session-34 post-mortem, which is what made 11b hint-free. He corrected the tutor twice at the top: the build should have been offered as a choice, and the drills needed their contract explained before he typed. Both corrections were right and are recorded.",
    "ended_well": true,
    "his_own_close": null
+  },
+  {
+   "date": "2026-12-08",
+   "session": 36,
+   "duration_minutes": 68,
+   "planned_minutes": 80,
+   "tracks": [
+    "linux-cli"
+   ],
+   "summary": "First session after a 49-day gap. Head-of-year review #3 (Fable) ran first: RED, lapsed queue written off. He chose Bandit to re-warm. Level 15->16 redone fully assisted (saved bandit16 password failed at login, later worked unchanged - an invisible-field paste slip). Level 16: found nc -z himself; refused to send his password to unidentified ports and asked for a safer way (right instinct, unprompted) -> nmap -sV, read the ssl/unknown port's fingerprint to find 31790 without sending a credential; got the bandit17 private key; hit the 0664 'unprotected key' error, worked out 600 from the digit rule but typed chmod -600 (removes bits). Stopped before the final chmod 600, frustrated. Tutor errors: suggested nc -zv (floods 1001 lines on that nc) and handed him the word 'version' to grep for nmap.",
+   "ended_well": false,
+   "his_own_close": "struggled but i cant expect much if i dont do it consistently. no point in starting 17 im already frustrated it will only get worse"
   }
  ],
  "checkpoints_reached": [
@@ -1638,13 +1684,13 @@
   "challenges_attempted_unfinished": 2,
   "writeups_generated": 11,
   "writeups_archived": 11,
-  "cross_track_connections": 22,
-  "total_hours": 36.5,
+  "cross_track_connections": 25,
+  "total_hours": 39.0,
   "weak_points_mastered": 2,
   "ctf_flags_captured": 17,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1790,8 +1836,8 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "SESSION 35 WENT WELL AND HE CLOSED IT DONE, NOT FED UP. Increment 11 is COMPLETE - 11a, 11b and 11c all shipped, 136 tests green. Two commits of his own (11b at 128 green with NO HINTS, 11c at 136 with Tiers 1-2-3).\n\nWHAT MADE THE DIFFERENCE, AND KEEP DOING IT: the session opened with THREE TYPED DRILL SCRIPTS before any brief - args.sh ($1/$#, quoted vs unquoted), compare.sh ([ ] as a command that can fail), branch.sh (if/elif/elif/else in a different domain: HTTP status codes). ~15 minutes, ~20 typed lines, each with a PREDICT-THEN-RUN step. He then wrote 11b's ten-line branch unaided, first attempt green. Same language that needed Tier 6 the night before. Drills are not a warm-up, they are the mechanism.\n\nALSO: he pushed back TWICE at the top of the session - 'what drill? i just asked you to setup the session?' and then 'i want to do the drills but you havent even explained me what the drills expect'. BOTH WERE RIGHT. The amendment says OFFER A CHOICE of builds at session start rather than assigning one, and I assigned. And a drill needs its contract stated before he types: what it is (throwaway, not graded, not committed), what it expects (type by hand, predict out loud, paste the real output), how many, how long, and what the exit gate is. State all of that up front next time.\n\nNEXT UP - INCREMENT 12, install.sh. This is the SECOND of the two script challenges that completes BASH L2, which is the gate to Scenario missions, AND it is the WP006 retest vehicle (retest due 2026-10-23). It is NOT YET SPECIFIED - no SPEC.md section, no frozen tests. Budget ~15 minutes of tutor prep to write and freeze a criterion before he starts. Open it with drills again if any construct in it is new to him.\n\nQUOTING IS THE ONE THING TO WATCH. He fixed $CODE inside the quote pair unprompted (the session-34 mistake) but left `> $REPORT_PATH` and `cat $REPORT_PATH` unquoted - a variable as a REDIRECT TARGET or COMMAND ARGUMENT is a position he has not drilled. Flagged 🟡. If increment 12 takes a path as an argument, that is the natural place for it to bite, and he should be allowed to hit it rather than warned.\n\nTWO SPEC AMENDMENTS MADE THIS SESSION, both committed before he wrote code: (1) 11b's UNEXPECTED route was specified as 'checked by reading the code' because loginwatch only returns 0/1/2 - withdrawn, because run-daily.sh resolves loginwatch.py RELATIVE TO CWD, so a stub loginwatch.py in a temp dir forces any exit code. Two frozen cases now test it behaviourally. (2) 11c's stderr string pinned to 'run-daily: report saved to <path>' and a report is now written on EVERY run including a failed one (empty file), so an absent report and a cron that never fired are distinguishable.\n\nLATENT BUG, NOT YET RAISED WITH HIM, DO NOT PRE-EMPT: run-daily.sh calls `python3 loginwatch.py` with a RELATIVE path, so it only works if cwd is ~/sectools. A cron job with a different cwd fails. This is a legitimate future increment and he should discover it by running the script from another directory. It is also the property the 11b UNEXPECTED tests exploit, so hardening it will break those two tests - that is a real and teachable consequence, not an accident.\n\nUNCHANGED AND STILL OPEN: passcheck finished and running (88 tests, increments 3 and 7 both need specs first, NEVER offer the polish pass as 'Python work'). watch-dir.sh still unstarted and still a legitimate fresh build - he picked it as a stretch twice now. Bandit at 16, next diversion trigger ~2026-10-25. CTF: the 09-30 batch cold redo is OVERDUE (was ~10-21) and Piece by Piece is due ~10-23, graded on `file`-first alone.\n\nDEBT #1, NOW THREE COMMITS BIGGER AND TOLD AT FOUR CONSECUTIVE CLOSES: push sectools to a PRIVATE GitHub repo. 35 commits exist only on this laptop. ~10 minutes, OPSEC scrub first. DEBT #2: the loginwatch write-up, none since July - increment 11 is now a complete, coherent, three-part story with measured before/after numbers, which makes it the strongest portfolio material he has. Raise as a separate errand, never as the session.",
- "last_weekly_summary": "2026-10-17",
+ "pickup_note": "NEXT SESSION: [day he names]. 80 min stated, ended at 68 by choice - frustrated. OPEN WITH A 2-MINUTE WIN: chmod 600 overthewire/bandit17.key (no dash), ls -l shows -rw-------, ssh -i into bandit17. Level 16 is otherwise solved. Then offer a choice: Bandit 17->18 (diff two files), a fresh picoCTF, or the Python cat-monitor alerter. He wants fun and real-world; problem-solving is what he likes. Deep end is his idea - keep it, but with smaller steps per message. Tutor: check advice on the actual server before giving it (nc -zv flooded output). Lapsed queue is deleted. Head-of-year review due 2026-12-22.",
+ "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {
    "date": "2026-07-16",
@@ -2075,15 +2121,14 @@
   "bandit": {
    "platform": "OverTheWire Bandit — https://overthewire.org/wargames/bandit/",
    "purpose": "Linux CLI fluency gym. Self-directed, runs in parallel with project work; builds the grep/find/awk/permissions/pipes muscle that speeds up everything else.",
-   "status": "in progress - bandit0->6 cleared 2026-07-24 (s21); 6->11 2026-07-30 (s24); 11->13 2026-10-09 (s29); 13->16 2026-10-18 (s32) in ~50 minutes, pushed under the diversion rule after being deferred one session. Sitting at bandit16 (port scan 31000-32000), not started. s32 acquisitions, ALL LOOKED UP RATHER THAN DERIVED: ssh -i names an identity file (a private key is an identity, not a password); 14->15 is the first level whose answer is TALKING TO A SERVICE rather than reading a file; 15->16 is the same shape but the port speaks SSL/TLS so a plain client returns garbage. On these three levels THE COMMAND IS THE ANSWER - no parsing or decoding underneath - so 'which tool do I need' was an answer-lookup, not a tool-lookup. Passwords banked, recall unproven. What WAS self-served and transfers: once the tool was named, --help carried the flags every time.",
+   "status": "bandit16 SOLVED to the key (2026-12-08, s36): bandit17 private key saved at overthewire/bandit17.key (gitignored). Login blocked only by permissions - he ran `chmod -600` (removes bits) instead of `chmod 600`. First action next time: chmod 600, ls -l shows -rw-------, ssh -i in as bandit17. History: 0->6 s21, 6->11 s24, 11->13 s29, 13->16 s32, 15->16 redone s36.",
    "current_level": 16,
-   "last_touched": "2026-10-18",
+   "last_touched": "2026-12-08",
    "notes_log": "external/bandit-notes.md",
    "legal": "Authorized — OverTheWire issues the credentials; the game is the point. No CMA concern.",
    "diversion_rule": "See CLAUDE.md Program Amendments 'Wargame diversions'. Tutor PROACTIVELY pushes Bandit (states it, doesn't just offer) when: >=7d since last touch, OR short/low-energy session, OR a Linux-CLI gap surfaced last session. Floor ~1 in 5 sessions is Linux-CLI so the 70/30-Python project doesn't starve Linux fluency. User explicitly asked to be pushed to this ('push me away and say go do some linux wargames').",
    "notes_log_status": "Tutor-logged for s29 at his explicit request ('you can do the logging for me'); entries for bandit11→12 and bandit12→13 are labelled as tutor-written so the record stays honest about voice. His own two earlier entries (2>/dev/null, xargs) remain.",
-   "cold_redo_due": "2026-11-01",
-   "cold_redo_criterion": "bandit13->16, graded on TOOL RECALL ONLY, not flag capture. (1) Given 'submit the password to a port on localhost', does a plain TCP client arrive unaided? (2) When the level says the port speaks SSL, is a TLS client reached for deliberately rather than retrying the plain client? Queued because the commands were looked up from a chatbot on first pass."
+   "lapsed_queue_note": "All cold redos written off by head-of-year review #3 (2026-12-08). Not overdue - deleted."
   }
  },
  "retired_points": [
