@@ -2,8 +2,8 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-12-08",
- "session_count": 36,
+ "last_session": "2026-12-09",
+ "session_count": 37,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
@@ -124,7 +124,7 @@
    "challenges_attempted": [],
    "current_challenge": null,
    "current_challenge_text": null,
-   "last_active": "2026-10-19",
+   "last_active": "2026-12-09",
    "last_active_session": 31,
    "level_note": "CORRECTED 2026-10-17: this field read 1 until tonight while dashboard.md and the checkpoints both recorded L2 since 2026-07-18. L1 completed 2026-05-11; L2 has been the active level since the first L2 challenge on 2026-07-18. Bookkeeping lag fixed, not a level granted - flagged by the second head-of-year review."
   },
@@ -806,6 +806,17 @@
     6
    ],
    "note": "15->16: escalated to full commands after 'lost' x3 (openssl s_client piped from /etc/bandit_pass). 16: Tier 1 on nc (he found -z), Tier 2 on nmap -sV and on chmod (digit rule taught; he computed 600 himself)."
+  },
+  {
+   "date": "2026-12-09",
+   "session": 37,
+   "track": "python",
+   "challenge": "hackgame Act 1 + 2b",
+   "tiers_used": [
+    2,
+    3
+   ],
+   "note": "Act 1 step 1: asked for a breakdown (decomposition mode, not a hint). Step 5: 'a bit lost' on json.dump(f.write(...)) -> Tier 3-ish direct teach of dump/load taking the file (new concept, per one-concept rule). Temp test: shown one print line, he wrote the rest. Act 2b validation logic self-served; found his own <= bug."
   }
  ],
  "cross_track_links": [
@@ -1033,6 +1044,15 @@
    ],
    "concept": "echo as a service",
    "context": "nmap SERVICE column 'echo' read via Bash's echo - a service that returns whatever you send; and \\x20 in the nmap fingerprint as hex for space, same idea as the level-12 hexdump."
+  },
+  {
+   "date": "2026-12-09",
+   "tracks": [
+    "bash",
+    "python"
+   ],
+   "concept": "cp backup = save-scum exploit",
+   "context": "His own `cp save.json save.json.bak` before the cheat hunt is the save-scumming exploit itself: whoever holds the state controls it - the motivation for Act 3's server-authoritative split."
   }
  ],
  "session_log": [
@@ -1616,6 +1636,18 @@
    "summary": "First session after a 49-day gap. Head-of-year review #3 (Fable) ran first: RED, lapsed queue written off. He chose Bandit to re-warm. Level 15->16 redone fully assisted (saved bandit16 password failed at login, later worked unchanged - an invisible-field paste slip). Level 16: found nc -z himself; refused to send his password to unidentified ports and asked for a safer way (right instinct, unprompted) -> nmap -sV, read the ssl/unknown port's fingerprint to find 31790 without sending a credential; got the bandit17 private key; hit the 0664 'unprotected key' error, worked out 600 from the digit rule but typed chmod -600 (removes bits). Stopped before the final chmod 600, frustrated. Tutor errors: suggested nc -zv (floods 1001 lines on that nc) and handed him the word 'version' to grep for nmap.",
    "ended_well": false,
    "his_own_close": "struggled but i cant expect much if i dont do it consistently. no point in starting 17 im already frustrated it will only get worse"
+  },
+  {
+   "date": "2026-12-09",
+   "session": 37,
+   "duration_minutes": 105,
+   "planned_minutes": 120,
+   "tracks": [
+    "linux-cli",
+    "python"
+   ],
+   "summary": "Bandit 17 login (key already chmod 600; first tried ssh without -i and read the bandit17 password prompt as 'logged in' - whoami had run locally). 17->18 solved with diff; reached bandit18's Byebye (that is 18->19's puzzle). Then asked for a Python project he would invest in; no itch to automate, no audience, but interested in game hacking. Agreed programme: hackgame - build his own terminal game, cheat it, defend it, cheat the defence (Acts 1-4: save file, signing, client/server on his own server, /proc/<pid>/mem scanner). Act 1 built from scratch in ~50 min in 5 green steps (new_player/show_status, loop, explore with random, rest+death, JSON save/load); added GOLD_TO_REST constant unprompted after XP_PER_FIGHT was suggested. Hit json.dump(f.write(player)) confusion -> taught dump/load take the file; the crashed attempt left an empty save.json in the CWD -> taught open('w') truncates and relative paths follow the CWD; pinned SAVE_PATH to __file__ (scaffolding). Act 2a cheat hunt: 5 distinct finds (type time-bomb, missing key, save-scumming with a proper repro rewrite, hp>MAX_HP, gold 999) + empty-file accidental; missed Ctrl+D EOFError and name/terminal-escape. Act 2b: is_valid_save + main wiring; his predict-then-run temp test caught his own hp<0 vs <=0 bug; all 11 frozen rows pass, zero tracebacks.",
+   "ended_well": true
   }
  ],
  "checkpoints_reached": [
@@ -1684,13 +1716,13 @@
   "challenges_attempted_unfinished": 2,
   "writeups_generated": 11,
   "writeups_archived": 11,
-  "cross_track_connections": 25,
-  "total_hours": 39.0,
+  "cross_track_connections": 26,
+  "total_hours": 40.75,
   "weak_points_mastered": 2,
   "ctf_flags_captured": 17,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1836,7 +1868,7 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "NEXT SESSION: [day he names]. 80 min stated, ended at 68 by choice - frustrated. OPEN WITH A 2-MINUTE WIN: chmod 600 overthewire/bandit17.key (no dash), ls -l shows -rw-------, ssh -i into bandit17. Level 16 is otherwise solved. Then offer a choice: Bandit 17->18 (diff two files), a fresh picoCTF, or the Python cat-monitor alerter. He wants fun and real-world; problem-solving is what he likes. Deep end is his idea - keep it, but with smaller steps per message. Tutor: check advice on the actual server before giving it (nc -zv flooded output). Lapsed queue is deleted. Head-of-year review due 2026-12-22.",
+ "pickup_note": "NEXT SESSION: [day he names]. s37 ended well (Act 1 + 2a + 2b of hackgame in one sitting). OPEN: 2-min tidy of the four minor items in progress.json.hackgame.minor_open (dedupe the name prompt into one place). THEN Act 2c: sign the save (hmac + hashlib, one new concept - teach it directly), lock a frozen acceptance list in SPEC.md first, then he attacks his own signature (where is the key?). Optional Bandit warm-up: 18->19 (.bashrc kicks you out). Head-of-year review due 2026-12-22.",
  "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {
@@ -2121,9 +2153,9 @@
   "bandit": {
    "platform": "OverTheWire Bandit — https://overthewire.org/wargames/bandit/",
    "purpose": "Linux CLI fluency gym. Self-directed, runs in parallel with project work; builds the grep/find/awk/permissions/pipes muscle that speeds up everything else.",
-   "status": "bandit16 SOLVED to the key (2026-12-08, s36): bandit17 private key saved at overthewire/bandit17.key (gitignored). Login blocked only by permissions - he ran `chmod -600` (removes bits) instead of `chmod 600`. First action next time: chmod 600, ls -l shows -rw-------, ssh -i in as bandit17. History: 0->6 s21, 6->11 s24, 11->13 s29, 13->16 s32, 15->16 redone s36.",
-   "current_level": 16,
-   "last_touched": "2026-12-08",
+   "status": "bandit17->18 SOLVED 2026-12-09 (s37, diff of passwords.old/.new). Logged into bandit18 and got 'Byebye !' - .bashrc logs you out; that is the 18->19 puzzle, not started. History: 0->6 s21, 6->11 s24, 11->13 s29, 13->16 s32, 15->16 redone s36, 16->18 s36-37.",
+   "current_level": 18,
+   "last_touched": "2026-12-09",
    "notes_log": "external/bandit-notes.md",
    "legal": "Authorized — OverTheWire issues the credentials; the game is the point. No CMA concern.",
    "diversion_rule": "See CLAUDE.md Program Amendments 'Wargame diversions'. Tutor PROACTIVELY pushes Bandit (states it, doesn't just offer) when: >=7d since last touch, OR short/low-energy session, OR a Linux-CLI gap surfaced last session. Floor ~1 in 5 sessions is Linux-CLI so the 70/30-Python project doesn't starve Linux fluency. User explicitly asked to be pushed to this ('push me away and say go do some linux wargames').",
@@ -2243,5 +2275,27 @@
    }
   ],
   "status_2026_10_19": "INCREMENT 6 COMPLETE AND THE TOOL RUNS END TO END. 111 frozen tests, all green, across tests/test_derive.py (49), tests/test_screen.py (8), tests/test_cli.py (8), tests/test_cli_verdict.py (9), tests/test_cli_explain.py (6) and tests/test_cli_stdin.py (8), plus the 23 loginwatch tests in the same directory. Functions: case_variants, year_variants, leet_variants, build_candidate_set, build_candidate_map (derive.py), screen (screen.py), and the CLI in passcheck.py. Remaining: increment 3 (joins, deferred), increment 7 (scoring and the report, direction only), and a polish pass - no description= on the parser and no help= on any of the four options, so passcheck.py -h tells an operator nothing. Three tutor-side criterion errors were found and amended with dated reasons this session: the 5b pass condition counted the wrong test files; two 6b cases froze exact stdout on a line 6c was always going to extend; and the no-password case asserted the right output without asserting the absence of extra output, which let a false-warning bug pass."
+ },
+ "hackgame": {
+  "name": "hackgame",
+  "path": "projects/hackgame/",
+  "started_date": "2026-12-09",
+  "track": "python",
+  "origin": "His choice 2026-12-09: interest in game hacking; build-own-game-then-hack-it framing keeps every target his own.",
+  "spec": "projects/hackgame/SPEC.md",
+  "acts": {
+   "1": "done 2026-12-09",
+   "2a": "cheat hunt done (CHEATS.md)",
+   "2b": "validation done 2026-12-09, 11/11 frozen rows",
+   "2c": "signing (hmac) - next",
+   "3": "client/server on his own server + traffic-rewriting proxy",
+   "4": "/proc/<pid>/mem scanner"
+  },
+  "minor_open": [
+   "tamper message missing final '.' vs spec",
+   "two except bodies indented 8",
+   "name prompt duplicated x3",
+   "'gold':0 spacing"
+  ]
  }
 }

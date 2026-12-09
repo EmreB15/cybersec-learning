@@ -1,5 +1,5 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-08 — Session 36. First session back after 49 days. Rewritten short on purpose: head-of-year review #3 ruled that coming back should not mean walking into a pile of debt.*
+*Last updated: 2026-12-09 — Session 37. Two days running. New programme started: **hackgame**.*
 
 ---
 
@@ -7,34 +7,34 @@
 
 > **Next session: [day he names]**
 >
-> **Open with a 2-minute win:** `chmod 600 overthewire/bandit17.key` (no dash) → `ls -l` shows `-rw-------` → `ssh -i` in as **bandit17**. Level 16 is otherwise solved.
+> **Open with a 2-minute tidy** of `projects/hackgame/game.py`: one name prompt instead of three, the missing `.` on the tamper message, indentation of the `except` bodies.
 >
-> **Then pick one:**
-> - **Bandit 17 → 18:** compare two files and find the one line that changed
-> - **A fresh picoCTF challenge**, not a redo
-> - **Python: cat-monitor alerter**, fake sensor readings in and alerts out (a warm-up for the home lab)
-
-**Nothing is overdue.** The lapsed retest and redo queue was written off on 2026-12-08, not carried forward.
+> **Then Act 2c: sign the save.** `hmac` is the new concept, and it gets taught directly. The acceptance list is locked in SPEC.md first. Then you attack your own signature: where does the key live?
+>
+> *Optional warm-up:* Bandit 18 → 19 (`.bashrc` logs you straight out).
 
 ---
 
 ## Head of Year
 
-**Review #3, 2026-12-08: 🔴 RED.** Four strong days (10-17 → 10-20), then 49 days of nothing, the second burst-then-vanish cycle. Next review: **2026-12-22**.
+**Review #3, 2026-12-08: 🔴 RED.** Next review: **2026-12-22**.
 
-1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** Every session ends with "which day is the next one?" ✅ s36
+1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
-3. sectools private backup: **he declined (12-08)**. sectools needs to become more real-world before he cares about it; revisit when the cat-monitor home lab starts.
+3. sectools private backup: declined. **hackgame lives in this repo, so it's backed up with every session commit.**
 
 ---
 
-## Session 36 (2026-12-08): Bandit 15 → 16 redo, 16 → 17 to the key
+## Session 37 (2026-12-09): Bandit 17 → 18, then hackgame Acts 1, 2a, 2b
 
-**68 of a stated 80 minutes**, ended by his choice, frustrated: *"struggled but i cant expect much if i dont do it consistently."*
+**~105 of 120 minutes.** Ended on a pass.
 
-**What he did himself:** found `nc -z` for the port scan · **refused to send his password to unidentified ports and asked for a safer way** · read nmap's fingerprint to pick 31790 without sending a credential · worked out `600` from the permission-digit rule.
-
-**What cost him:** an invisible paste slip on the login · `chmod -600` (the dash removes permissions) · **two tutor errors**: suggesting `nc -zv` (it floods 1,001 lines on that server) and handing him nmap's word "version" to grep for.
+- **Bandit:** logged in as bandit17 with the key, then solved 17 → 18 with `diff`. bandit18's `Byebye !` is the next puzzle.
+- **hackgame, his pick:** build your own game, cheat it, defend it, cheat the defence. Every target is his own.
+  - **Act 1:** a playable terminal game from nothing in ~50 minutes, in 5 green steps: state dict, loop, random explore, rest and death, JSON save. Made `GOLD_TO_REST` a constant unprompted.
+  - **Act 2a, cheat hunt:** 5 distinct finds, including **save-scumming** written up as a proper reproduction.
+  - **Act 2b, validation:** all 11 frozen test saves pass with zero tracebacks. **His own predict-then-run test caught his `<` vs `<=` bug.**
+- **What cost him:** `json.dump(f.write(...))`, two tools doing one job. The crashed attempt left an empty `save.json` in the wrong folder, which taught that `"w"` empties the file on open and that relative paths follow the working directory.
 
 ---
 
@@ -42,9 +42,9 @@
 
 | Track | Level | Status |
 |---|---|---|
-| Python | L2 (in progress) | Last active 2026-10-19 |
+| Python | L2 (in progress) | Last active 2026-12-09: **hackgame** Acts 1–2b |
 | Bash | L2 (in progress) | 1 of 2 script challenges done. **Increment 12 (`install.sh`)** is the gate, unspecified, and starts with drills. |
-| Linux CLI (Bandit) | **level 16 solved** | bandit17 login pending a `chmod` |
+| Linux CLI (Bandit) | **level 17 solved** | at bandit18; 18 → 19 next |
 | Concepts | Archived | Reinstatable |
 | Scenarios | Locked | Unlocks on Python L2 + Bash L2 |
 
@@ -56,6 +56,7 @@
 
 ## Builds
 
+- **`hackgame`** (`projects/hackgame/`): Acts 1, 2a and 2b done. 2c (signing) next, then client/server on his own server, then a memory scanner.
 - **`loginwatch`**: increment 11 complete, 136 tests across the suite. Increment 12 next, when he picks Bash.
 - **`passcheck`**: finished, 88 tests. Nothing reopens unless he asks.
 - **Coming, early 2027:** his cat-monitor sensor home lab.
@@ -68,12 +69,14 @@
 - [x] First L2 challenge · first multi-file program · first CLI · first test suite · first locked acceptance criterion
 - [x] `passcheck` end to end · first Bash script · first no-hint Bash *(2026-10-20)*
 - [x] **First service identified by version scan before sending a credential: Bandit 16, his own question** *(2026-12-08)*
-- [ ] Bandit 17 · Lab VM installed · Scenarios unlocked · all active tracks at Level 3
+- [x] **First game built from scratch and cheated by its own author** *(2026-12-09)*
+- [x] Bandit 17
+- [ ] Lab VM installed · Scenarios unlocked · all active tracks at Level 3
 
 ## Portfolio Stats
 
-- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **17** · **Bandit levels cleared: 17** (0 → 16)
-- Sessions: **36** · Hours: **~39.0** · **Cross-track connections: 26**
+- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **17** · **Bandit levels cleared: 18** (0 → 17)
+- Sessions: **37** · Hours: **~40.75** · **Cross-track connections: 26**
 - **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
 
 ## Lab Status
