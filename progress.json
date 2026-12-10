@@ -2,8 +2,8 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-12-09",
- "session_count": 37,
+ "last_session": "2026-12-10",
+ "session_count": 38,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
@@ -124,7 +124,7 @@
    "challenges_attempted": [],
    "current_challenge": null,
    "current_challenge_text": null,
-   "last_active": "2026-12-09",
+   "last_active": "2026-12-10",
    "last_active_session": 31,
    "level_note": "CORRECTED 2026-10-17: this field read 1 until tonight while dashboard.md and the checkpoints both recorded L2 since 2026-07-18. L1 completed 2026-05-11; L2 has been the active level since the first L2 challenge on 2026-07-18. Bookkeeping lag fixed, not a level granted - flagged by the second head-of-year review."
   },
@@ -817,6 +817,18 @@
     3
    ],
    "note": "Act 1 step 1: asked for a breakdown (decomposition mode, not a hint). Step 5: 'a bit lost' on json.dump(f.write(...)) -> Tier 3-ish direct teach of dump/load taking the file (new concept, per one-concept rule). Temp test: shown one print line, he wrote the rest. Act 2b validation logic self-served; found his own <= bug."
+  },
+  {
+   "date": "2026-12-10",
+   "session": 38,
+   "track": "python",
+   "challenge": "picoCTF basic-mod1, basic-mod2, Transformation",
+   "tiers_used": [
+    1,
+    2,
+    3
+   ],
+   "note": "mod1: none (concept Qs on map/string module/list() only). mod2: modular inverse taught directly as a new concept, not a tier. Transformation: Tier 1 (digit-packing analogy), Tier 2 (// and %), Tier 3 (plain-English decode) under time pressure. Understanding of why remainder = low part NOT yet landed - re-test cold."
   }
  ],
  "cross_track_links": [
@@ -1053,6 +1065,15 @@
    ],
    "concept": "cp backup = save-scum exploit",
    "context": "His own `cp save.json save.json.bak` before the cheat hunt is the save-scumming exploit itself: whoever holds the state controls it - the motivation for Act 3's server-authoritative split."
+  },
+  {
+   "date": "2026-12-10",
+   "tracks": [
+    "python",
+    "linux-cli"
+   ],
+   "concept": "byte packing / hex layout",
+   "context": "Transformation's (a<<8)+b is two bytes side by side - the same layout xxd shows (bandit12). In hex, //256 and %256 are just 'left two digits' and 'right two digits'."
   }
  ],
  "session_log": [
@@ -1648,6 +1669,18 @@
    ],
    "summary": "Bandit 17 login (key already chmod 600; first tried ssh without -i and read the bandit17 password prompt as 'logged in' - whoami had run locally). 17->18 solved with diff; reached bandit18's Byebye (that is 18->19's puzzle). Then asked for a Python project he would invest in; no itch to automate, no audience, but interested in game hacking. Agreed programme: hackgame - build his own terminal game, cheat it, defend it, cheat the defence (Acts 1-4: save file, signing, client/server on his own server, /proc/<pid>/mem scanner). Act 1 built from scratch in ~50 min in 5 green steps (new_player/show_status, loop, explore with random, rest+death, JSON save/load); added GOLD_TO_REST constant unprompted after XP_PER_FIGHT was suggested. Hit json.dump(f.write(player)) confusion -> taught dump/load take the file; the crashed attempt left an empty save.json in the CWD -> taught open('w') truncates and relative paths follow the CWD; pinned SAVE_PATH to __file__ (scaffolding). Act 2a cheat hunt: 5 distinct finds (type time-bomb, missing key, save-scumming with a proper repro rewrite, hp>MAX_HP, gold 999) + empty-file accidental; missed Ctrl+D EOFError and name/terminal-escape. Act 2b: is_valid_save + main wiring; his predict-then-run temp test caught his own hp<0 vs <=0 bug; all 11 frozen rows pass, zero tracebacks.",
    "ended_well": true
+  },
+  {
+   "date": "2026-12-10",
+   "session": 38,
+   "duration_minutes": 120,
+   "planned_minutes": 120,
+   "tracks": [
+    "python",
+    "ctf"
+   ],
+   "summary": "CTF-only by his choice (crypto ladder, every solve a Python script). basic-mod1: solo except a concept question on lazy map objects; found the int() bug himself; verified the digit offset with ord/chr probes before using it. Refactor to a CHARSET lookup (string module demo was tutor-written scaffolding). basic-mod2: modular inverse taught directly (needed a plain-sentence walkthrough, then solved 2 mod 7 by hand); wrote mod_inverse from the definition; deliberately skipped the mod-41 step and could justify it. Hit the input-driven infinite loop (82 mod 41), bounded it, raised ValueError with a message. Tidy items (stage names, wrapped flag) asked 3x and only partly done. Transformation (RE): << taught, generalised to 2^n himself; asked the sharp 'one equation, two unknowns' question; reached Tier 3 on // and %; flag captured but he said he is 'genuinely confused' about why % gives the second char. Tutor error: pass condition said picoCTF{...} but this instance's flag format is academy{...}.",
+   "ended_well": true
   }
  ],
  "checkpoints_reached": [
@@ -1716,13 +1749,13 @@
   "challenges_attempted_unfinished": 2,
   "writeups_generated": 11,
   "writeups_archived": 11,
-  "cross_track_connections": 26,
-  "total_hours": 40.75,
+  "cross_track_connections": 27,
+  "total_hours": 42.75,
   "weak_points_mastered": 2,
-  "ctf_flags_captured": 17,
+  "ctf_flags_captured": 20,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1868,7 +1901,7 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "NEXT SESSION: [day he names]. s37 ended well (Act 1 + 2a + 2b of hackgame in one sitting). OPEN: 2-min tidy of the four minor items in progress.json.hackgame.minor_open (dedupe the name prompt into one place). THEN Act 2c: sign the save (hmac + hashlib, one new concept - teach it directly), lock a frozen acceptance list in SPEC.md first, then he attacks his own signature (where is the key?). Optional Bandit warm-up: 18->19 (.bashrc kicks you out). Head-of-year review due 2026-12-22.",
+ "pickup_note": "NEXT SESSION: [day he names]. OPEN (5 min, cold, no notes): he decodes one char of Transformation by hand - is the 'why' of // and % in place? He left s38 'genuinely confused' despite the flag. Use the hex view (hex(ord(c)) shows both bytes side by side). THEN his choice: hackgame (2-min tidy of minor_open, then Act 2c: sign the save with hmac, acceptance list locked in SPEC.md first) or more picoCTF. Bash untouched since 10-20; push Bandit 18->19 if 7+ days pass. Head-of-year review due 2026-12-22.",
  "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {

@@ -1,17 +1,17 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-09 — Session 37. Two days running. New programme started: **hackgame**.*
+*Last updated: 2026-12-10 — Session 38. Three days running. CTF night: 3 flags, every decoder his own Python.*
 
 ---
 
 ## Pickup Here
 
-> **Next session: [day he names]**
+> **Next session: [day he names].**
 >
-> **Open with a 2-minute tidy** of `projects/hackgame/game.py`: one name prompt instead of three, the missing `.` on the tamper message, indentation of the `except` bodies.
+> **Open with 5 minutes, cold, no notes:** decode one character of Transformation's `enc` by hand. He got the flag but left "genuinely confused" about why `%` gives the second character. Use the hex view: `hex(ord(c))` shows both bytes side by side.
 >
-> **Then Act 2c: sign the save.** `hmac` is the new concept, and it gets taught directly. The acceptance list is locked in SPEC.md first. Then you attack your own signature: where does the key live?
+> **Then his pick:** hackgame (2-minute tidy, then **Act 2c: sign the save with `hmac`**, acceptance list locked in SPEC.md first) or more picoCTF.
 >
-> *Optional warm-up:* Bandit 18 → 19 (`.bashrc` logs you straight out).
+> *Bash untouched since 10-20. If 7+ days pass, push Bandit 18 → 19.*
 
 ---
 
@@ -19,9 +19,20 @@
 
 **Review #3, 2026-12-08: 🔴 RED.** Next review: **2026-12-22**.
 
-1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37
+1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
 3. sectools private backup: declined. **hackgame lives in this repo, so it's backed up with every session commit.**
+
+---
+
+## Session 38 (2026-12-10): picoCTF crypto ladder, 3 flags
+
+**120 of 120 minutes, on time.** CTF only, his choice. Every solve was a Python script he wrote.
+
+- **basic-mod1:** solo apart from a question about lazy `map` objects. Fixed his own `int()` bug and **checked the digit offset with `ord`/`chr` probes before relying on it**. Refactored nine lines of `if/elif` into a single `CHARSET` lookup.
+- **basic-mod2:** the modular inverse was taught directly. He wrote `mod_inverse` from the definition and could justify skipping the `% 41` step. He hit **the infinite loop when a number has no inverse (82 mod 41)**, bounded it, and made it raise `ValueError` with a message saying which number failed. Security lesson: a loop that input can keep running is a denial-of-service bug.
+- **Transformation (RE):** taught `<<` and he generalised it to 2ⁿ himself. Asked the sharp question *"one equation, two unknowns?"* Reached hint tier 3 on `//` and `%`. **Got the flag but is still confused about why it works.** That's the opener next session.
+- **Still open:** naming each stage separately was asked for three times and only half done. Tutor error: the pass condition said `picoCTF{...}`, but this instance's flag format was `academy{...}`.
 
 ---
 
@@ -42,7 +53,7 @@
 
 | Track | Level | Status |
 |---|---|---|
-| Python | L2 (in progress) | Last active 2026-12-09: **hackgame** Acts 1–2b |
+| Python | L2 (in progress) | Last active 2026-12-10: picoCTF crypto/RE decoders. **hackgame** Acts 1–2b done. |
 | Bash | L2 (in progress) | 1 of 2 script challenges done. **Increment 12 (`install.sh`)** is the gate, unspecified, and starts with drills. |
 | Linux CLI (Bandit) | **level 17 solved** | at bandit18; 18 → 19 next |
 | Concepts | Archived | Reinstatable |
@@ -75,8 +86,8 @@
 
 ## Portfolio Stats
 
-- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **17** · **Bandit levels cleared: 18** (0 → 17)
-- Sessions: **37** · Hours: **~40.75** · **Cross-track connections: 26**
+- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 18** (0 → 17)
+- Sessions: **38** · Hours: **~42.75** · **Cross-track connections: 27**
 - **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
 
 ## Lab Status
