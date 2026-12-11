@@ -5,13 +5,13 @@
 
 ## Pickup Here
 
-> **Next session: [day he names].**
+> **Next session: Friday 2026-12-11. He asked for a lighter one.** Last night's maths stretch frustrated him. So: no new concepts, no proofs, mostly typing.
 >
-> **Open with 5 minutes, cold, no notes:** decode one character of Transformation's `enc` by hand. It landed after the lock: "the decoder only works because we know what to expect". This is a retention check, not a reteach.
+> **His pick of:**
+> - **hackgame feature build:** grow his own game (shop, new enemies, items) using dicts, `random` and loops he already knows.
+> - **Bandit 18 → 19 onward:** hands-on, and the Bash track has been untouched since 10-20.
 >
-> **Then his pick:** hackgame (2-minute tidy, then **Act 2c: sign the save with `hmac`**, acceptance list locked in SPEC.md first) or more picoCTF.
->
-> *Bash untouched since 10-20. If 7+ days pass, push Bandit 18 → 19.*
+> *Deferred to a fresher day: Act 2c (`hmac` is a new concept) and the Transformation retention check.*
 
 ---
 
