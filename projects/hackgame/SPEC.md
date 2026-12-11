@@ -103,3 +103,70 @@ that). That needs signing, which is Act 2c.
 | `{"name": "emre", "hp": 30, "gold": -5, "xp": 0}` | rejected |
 
 Pass = every row behaves as stated, and none of them produces a traceback.
+
+---
+
+## Feature build — shop, potions, sword, orcs
+
+<!-- Locked 2026-12-11 22:20 (session 39), before coding. Light session by request: no new concepts.
+     Changes by argument only, never mid-task by the tutor. -->
+
+### Player state grows two keys
+
+```
+{"name": str, "hp": int, "gold": int, "xp": int, "potions": int, "weapon": str}
+```
+
+New player: `potions` 0, `weapon` `"fists"`. Status line:
+`Emre | HP 30/30 | Gold 0 | XP 0 | Potions 0 | Weapon fists`
+
+### Constants (module level)
+
+| Name | Value | Meaning |
+|---|---|---|
+| `SHOP` | `{"potion": 15, "sword": 50}` | item name → price |
+| `POTION_HEAL` | 15 | hp a potion restores |
+| `SWORD_BLOCK` | 3 | damage the sword takes off every monster hit |
+| `ORC_MAX_DAMAGE` | 15 | goblins stay at 10 |
+| `ORC_XP` | 10 | goblins stay at `XP_PER_FIGHT` (5) |
+
+### Behaviour
+
+- **`s` → `shop(player)`**: prints each item with its price, asks which to buy. Unknown name →
+  `Unknown item`, nothing changes. Not enough gold → refusal, nothing changes. Otherwise pay the price:
+  potion → `potions` + 1; sword → `weapon` becomes `"sword"`. Buying a sword you already own is refused
+  and you keep your gold.
+- **`p` → `drink_potion(player)`**: no potions → refusal, nothing changes. Otherwise `potions` − 1 and
+  heal `POTION_HEAL`, **never above `MAX_HP`**.
+- **Monsters**: every `explore` has **exactly one** outcome. First the existing 50/50 picks treasure or
+  monster. If it is monster, a second roll picks **which one**: orc 1 time in 3, goblin the other 2.
+  Never both, never neither. Overall per explore: treasure 1/2, goblin 1/3, orc 1/6.
+  *(Clarified 2026-12-11 22:40 at his question. Wording only, behaviour unchanged.)* Orc hits for
+  1–`ORC_MAX_DAMAGE` and gives `ORC_XP`. Goblin is unchanged. With a sword, every hit is reduced by
+  `SWORD_BLOCK` but **never below 0**: a fully blocked hit does 0 damage and still gives xp.
+  *(Changed 2026-12-11 by his argument: a block of 3 should stop a hit of 2. Was "never below 1".)*
+- **`is_valid_save`** also checks: `potions` is an int and `>= 0`, `weapon` is `"fists"` or `"sword"`.
+  Keys must still be exactly the full set (now six).
+
+### Acceptance — frozen list (2026-12-11)
+
+Set the save by hand, launch, do the action, check the status line.
+
+| Start (save.json) | Do | Expected |
+|---|---|---|
+| your current 4-key `save.json` | launch | rejected → new game (old saves die, by design) |
+| gold 20, potions 0 | `s`, `potion` | gold 5, potions 1 |
+| gold 10 | `s`, `potion` | refusal, nothing changes |
+| gold 99 | `s`, `dragon` | `Unknown item`, nothing changes |
+| gold 60, weapon fists | `s`, `sword` | gold 10, weapon sword |
+| gold 60, weapon sword | `s`, `sword` | refusal, gold stays 60 |
+| hp 10, potions 1 | `p` | hp 25, potions 0 |
+| hp 25, potions 1 | `p` | hp 30, potions 0 |
+| potions 0 | `p` | refusal, nothing changes |
+| `"weapon": "laser"` | launch | rejected |
+| `"potions": -1` | launch | rejected |
+| `"potions": "3"` | launch | rejected |
+| any valid state | `s`, `p`, `q`, relaunch | potions and weapon survive the reload |
+
+Plus: play until you see an orc at least once, and with a sword never see a **negative** hit (that would heal you).
+Pass = every row as stated, no tracebacks.

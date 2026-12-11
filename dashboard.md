@@ -1,17 +1,18 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-10 — Session 38. Three days running. CTF night: 3 flags, every decoder his own Python.*
+*Last updated: 2026-12-11 — Session 39. Four days running. Light night: hackgame shop build, passed.*
 
 ---
 
 ## Pickup Here
 
-> **Next session: Friday 2026-12-11. He asked for a lighter one.** Last night's maths stretch frustrated him. So: no new concepts, no proofs, mostly typing.
+> **Next session: day not named.** Head-of-year review #4 is due **12-22**. The target of four sessions has been **met** (s36–s39).
 >
 > **His pick of:**
-> - **hackgame feature build:** grow his own game (shop, new enemies, items) using dicts, `random` and loops he already knows.
-> - **Bandit 18 → 19 onward:** hands-on, and the Bash track has been untouched since 10-20.
+> - **hackgame Act 2c, signing the save (`hmac`).** It's a new concept, so save it for a fresh day. The shop gives it a real motive: a gold-999 save now *buys* a sword. Open by logging and fixing the bool cheat (`isinstance(True, int)` is `True`).
+> - **Bandit 18 → 19 onward.** The 7-day push triggers on 12-16.
+> - **Bash track (untouched since 10-20):** loginwatch increment 12, `install.sh`, drills first.
 >
-> *Deferred to a fresher day: Act 2c (`hmac` is a new concept) and the Transformation retention check.*
+> *Still deferred: the Transformation retention check.*
 
 ---
 
@@ -19,9 +20,21 @@
 
 **Review #3, 2026-12-08: 🔴 RED.** Next review: **2026-12-22**.
 
-1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38
+1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 (**met**)
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
 3. sectools private backup: declined. **hackgame lives in this repo, so it's backed up with every session commit.**
+
+---
+
+## Session 39 (2026-12-11): hackgame shop build, passed
+
+**About 90 of 110 minutes.** Ended early at his request, in a good mood. A light session, no new concepts.
+
+- **Spec locked first:** shop, potions, sword, orcs, a 6-key validator and a 13-row frozen table. **He argued two points and won the second:** a sword block of 3 now stops a hit of 2 (floor 0, not 1).
+- **Step 1 hit the lesson for real:** his old 4-key save passed the *old* validator, then crashed with a `KeyError`. The feature shipped and the defence didn't.
+- **First submission:** the sword ignored goblins because the hit logic was copied three times. He refactored to pick the monster, then run one block, which fixed it through the structure. Then he caught and fixed a dropped-print regression and an XP-tied-to-display-text trap (`xp_gained`).
+- **Final:** no fight is silent. With a sword, goblins hit for 0–7 and orcs for 0–12, never negative.
+- **Parked, his own idea:** an AI-generated Wireshark/pcap challenge generator with background traffic, open-source for students.
 
 ---
 
@@ -53,7 +66,7 @@
 
 | Track | Level | Status |
 |---|---|---|
-| Python | L2 (in progress) | Last active 2026-12-10: picoCTF crypto/RE decoders. **hackgame** Acts 1–2b done. |
+| Python | L2 (in progress) | Last active 2026-12-11: **hackgame** shop build. Acts 1–2b + shop done. |
 | Bash | L2 (in progress) | 1 of 2 script challenges done. **Increment 12 (`install.sh`)** is the gate, unspecified, and starts with drills. |
 | Linux CLI (Bandit) | **level 17 solved** | at bandit18; 18 → 19 next |
 | Concepts | Archived | Reinstatable |
@@ -67,7 +80,8 @@
 
 ## Builds
 
-- **`hackgame`** (`projects/hackgame/`): Acts 1, 2a and 2b done. 2c (signing) next, then client/server on his own server, then a memory scanner.
+- **`hackgame`** (`projects/hackgame/`): Acts 1, 2a, 2b and the **shop build** done. 2c (signing) next, then client/server on his own server, then a memory scanner.
+- **Parked idea (his):** pcap challenge generator. Raise it when he wants to go deep on Wireshark.
 - **`loginwatch`**: increment 11 complete, 136 tests across the suite. Increment 12 next, when he picks Bash.
 - **`passcheck`**: finished, 88 tests. Nothing reopens unless he asks.
 - **Coming, early 2027:** his cat-monitor sensor home lab.
@@ -87,7 +101,7 @@
 ## Portfolio Stats
 
 - Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 18** (0 → 17)
-- Sessions: **38** · Hours: **~42.75** · **Cross-track connections: 27**
+- Sessions: **39** · Hours: **~44.25** · **Cross-track connections: 27**
 - **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
 
 ## Lab Status

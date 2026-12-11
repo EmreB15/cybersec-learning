@@ -2,8 +2,8 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-12-10",
- "session_count": 38,
+ "last_session": "2026-12-11",
+ "session_count": 39,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
@@ -124,7 +124,7 @@
    "challenges_attempted": [],
    "current_challenge": null,
    "current_challenge_text": null,
-   "last_active": "2026-12-10",
+   "last_active": "2026-12-11",
    "last_active_session": 31,
    "level_note": "CORRECTED 2026-10-17: this field read 1 until tonight while dashboard.md and the checkpoints both recorded L2 since 2026-07-18. L1 completed 2026-05-11; L2 has been the active level since the first L2 challenge on 2026-07-18. Bookkeeping lag fixed, not a level granted - flagged by the second head-of-year review."
   },
@@ -829,6 +829,16 @@
     3
    ],
    "note": "mod1: none (concept Qs on map/string module/list() only). mod2: modular inverse taught directly as a new concept, not a tier. Transformation: Tier 1 (digit-packing analogy), Tier 2 (// and %), Tier 3 (plain-English decode) under time pressure. Understanding of why remainder = low part NOT yet landed - re-test cold."
+  },
+  {
+   "date": "2026-12-11",
+   "session": 39,
+   "track": "python",
+   "challenge": "hackgame shop/potions/sword/orcs",
+   "tiers_used": [
+    3
+   ],
+   "note": "Build self-served. Two design questions: 'best way' to print after the refactor (decided for him in plain English) and 'what is the xp_gained fix' (Tier 3 plain-English steps). No code handed over."
   }
  ],
  "cross_track_links": [
@@ -1681,6 +1691,17 @@
    ],
    "summary": "CTF-only by his choice (crypto ladder, every solve a Python script). basic-mod1: solo except a concept question on lazy map objects; found the int() bug himself; verified the digit offset with ord/chr probes before using it. Refactor to a CHARSET lookup (string module demo was tutor-written scaffolding). basic-mod2: modular inverse taught directly (needed a plain-sentence walkthrough, then solved 2 mod 7 by hand); wrote mod_inverse from the definition; deliberately skipped the mod-41 step and could justify it. Hit the input-driven infinite loop (82 mod 41), bounded it, raised ValueError with a message. Tidy items (stage names, wrapped flag) asked 3x and only partly done. Transformation (RE): << taught, generalised to 2^n himself; asked the sharp 'one equation, two unknowns' question; reached Tier 3 on // and %; flag captured but he said he is 'genuinely confused' about why % gives the second char. Tutor error: pass condition said picoCTF{...} but this instance's flag format is academy{...}. POST-LOCK: asked for the maths; division-algorithm uniqueness proof landed. He then proposed 'b<256 because we mod by 256' - corrected: r<256 is the decoder's guarantee, b<256 is an assumption about the data (shown breaking with chr 8364). His close: 'the decoder only works because we know what to expect in the output' - the why is in place; next session's cold opener is now a check, not a reteach.",
    "ended_well": true
+  },
+  {
+   "date": "2026-12-11",
+   "session": 39,
+   "duration_minutes": 90,
+   "planned_minutes": 110,
+   "tracks": [
+    "python"
+   ],
+   "summary": "Light session by his request (no new concepts). He picked the hackgame feature build over Bandit. Spec locked in SPEC.md before coding: shop, potions, sword, orcs, 6-key validator, 13-row frozen table. Step 1: his old 4-key save passed the old validator and then KeyError'd in show_status - the 'feature shipped, defence didn't' gap, hit for real. He argued two spec points: exact orc/goblin probabilities (wording clarified) and the sword floor 1 -> 0 ('a block of 3 should stop a hit of 2'). Accepted and dated in the spec. First submission: all shop/potion/validator rows passed, but the sword ignored goblins because hit logic was copied three times. Refactored to pick-monster-then-one-block, which fixed goblins structurally, but dropped the fight prints (regression, caught by harness). Fixed. Then he coupled XP to display text ('A goblin'); xp_gained fix applied after a plain-English walkthrough. He explained the article ('An orc') was why he stored display text, which is fine once logic doesn't read it. Build passed: 0 silent fights, goblin 0-7 / orc 0-12 with sword, never negative. Ended early at his request, in a good mood. Parked his own project idea: AI-generated Wireshark/pcap challenges with background traffic, open-source for students.",
+   "ended_well": true
   }
  ],
  "checkpoints_reached": [
@@ -1750,12 +1771,12 @@
   "writeups_generated": 11,
   "writeups_archived": 11,
   "cross_track_connections": 27,
-  "total_hours": 42.75,
+  "total_hours": 44.25,
   "weak_points_mastered": 2,
   "ctf_flags_captured": 20,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75. + 1.5 (s39, 22:11-~23:40, MEASURED) = 44.25.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1901,7 +1922,7 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "NEXT SESSION: Fri 2026-12-11 (he named it). HE ASKED FOR A LIGHTER SESSION - s38's Transformation/maths stretch frustrated him (worked it out in his notebook). No new concepts, no proofs: build-heavy, known operations only. Offer his pick of: (a) hackgame feature build - grow the game he wrote (shop, new enemy types, items) with dicts/random/loops he already has; (b) Bandit 18->19 onward (hands-on, Bash track untouched since 10-20). DEFERRED to a fresher day: hackgame Act 2c (hmac = new concept) and the Transformation retention check (decode one char by hand). Head-of-year review due 2026-12-22.",
+ "pickup_note": "NEXT SESSION: day not named. Head-of-year review #4 due 2026-12-22 (Fable first). Target of 4 sessions by 12-22 is MET (s36-s39). s39 was light and ended well. Offer his pick of: (a) hackgame Act 2c, signing the save with hmac. This is a NEW concept, so give it a fresh day. The shop gives it a real motive: a gold-999 save now BUYS a sword. Open by adding the bool cheat (isinstance(True, int)) to CHEATS.md and fixing it. (b) Bandit 18->19 onward. Last touched 12-09, so the 7-day push triggers on 12-16. (c) Bash track (untouched since 10-20): loginwatch increment 12 install.sh, drills first. Still deferred: Transformation retention check (decode one char by hand).",
  "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {
@@ -2322,13 +2343,27 @@
    "2b": "validation done 2026-12-09, 11/11 frozen rows",
    "2c": "signing (hmac) - next",
    "3": "client/server on his own server + traffic-rewriting proxy",
-   "4": "/proc/<pid>/mem scanner"
+   "4": "/proc/<pid>/mem scanner",
+   "shop": "done 2026-12-11 (s39): shop, potions, sword, orcs, 6-key validator; frozen table passes"
   },
   "minor_open": [
    "tamper message missing final '.' vs spec",
    "two except bodies indented 8",
    "name prompt duplicated x3",
-   "'gold':0 spacing"
+   "'gold':0 spacing",
+   "menu is a hard-coded string, not a loop over SHOP",
+   "monster var holds int then str",
+   "fight print omits +XP (optional)",
+   "CHEAT FIND (not yet in CHEATS.md): bools pass is_valid_save - isinstance(True, int) is True, so 'potions': true / 'hp': true load. Since 2b."
   ]
- }
+ },
+ "program_ideas": [
+  {
+   "date": "2026-12-11",
+   "name": "pcap challenge generator",
+   "by": "Emre",
+   "status": "parked at his request - do not quiz",
+   "idea": "AI-generated Wireshark captures with something to find/solve; later add background traffic for difficulty; open-source for other students. Raise when he wants to go deep on Wireshark."
+  }
+ ]
 }
