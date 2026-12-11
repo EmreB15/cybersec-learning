@@ -7,7 +7,7 @@
 
 > **Next session: [day he names].**
 >
-> **Open with 5 minutes, cold, no notes:** decode one character of Transformation's `enc` by hand. He got the flag but left "genuinely confused" about why `%` gives the second character. Use the hex view: `hex(ord(c))` shows both bytes side by side.
+> **Open with 5 minutes, cold, no notes:** decode one character of Transformation's `enc` by hand. It landed after the lock: "the decoder only works because we know what to expect". This is a retention check, not a reteach.
 >
 > **Then his pick:** hackgame (2-minute tidy, then **Act 2c: sign the save with `hmac`**, acceptance list locked in SPEC.md first) or more picoCTF.
 >
