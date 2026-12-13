@@ -1,5 +1,5 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-12 — Session 40. Five days running. Bandit 18 → 21 and a new Bash tool: bandit.sh logs him in.*
+*Last updated: 2026-12-13 — Session 41. Six days running. Came in very low on energy, did Bandit 21 → 23 anyway.*
 
 ---
 
@@ -10,7 +10,7 @@
 > **His pick of:**
 > - **bandit.sh step 4, `save`.** It **replaces** the old line instead of appending, a spec change he won by argument (see [SPEC.md](bash-track/bandit-login/SPEC.md)). Uses `read -rsp`, then `grep -v` into a temp file, then `mv`, then `chmod 600`. Quote the ssh line first. **This finishes Bash L2.**
 > - **cheat.sh, then hackgame Act 2c (`hmac`).** The rig reports **missed** on every tamper, then signing flips them to **caught**. Open with the bool cheat.
-> - **Bandit 21 → 22.** The 7-day push triggers on 12-19.
+> - **Bandit 23 → 24.** You write a script for cron to run, so do this one with a clear head. The 7-day push triggers on 12-20.
 >
 > *Still deferred: the Transformation retention check.*
 
@@ -23,6 +23,16 @@
 1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 ✅ s40 (**met, and exceeded**)
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
 3. sectools private backup: declined. **hackgame and bandit.sh live in this repo, so they're backed up with every session commit.**
+
+---
+
+## Session 41 (2026-12-13): Bandit 21 → 23, low energy
+
+**About 20 minutes of a planned 35.** He arrived very low on energy and offered to skip, but came anyway: *"once i miss one day it starts a knock on effect."*
+
+- **21 → 22:** followed the trail from `/etc/cron.d` to the script to the `/tmp` copy. One nudge: read the path after `>`, and copy-paste the random filename instead of typing it.
+- **22 → 23:** `md5sum` explained in one sentence. He worked out the filename as bandit23 would.
+- Logged in with his own `bandit.sh`. Saved both passwords with `read -rs`, a preview of step 4.
 
 ---
 
