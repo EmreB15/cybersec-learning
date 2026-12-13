@@ -1,16 +1,16 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-11 — Session 39. Four days running. Light night: hackgame shop build, passed.*
+*Last updated: 2026-12-12 — Session 40. Five days running. Bandit 18 → 21 and a new Bash tool: bandit.sh logs him in.*
 
 ---
 
 ## Pickup Here
 
-> **Next session: day not named.** Head-of-year review #4 is due **12-22**. The target of four sessions has been **met** (s36–s39).
+> **Next session: day not named.** Head-of-year review #4 is due **12-22**, and Fable goes first.
 >
 > **His pick of:**
-> - **hackgame Act 2c, signing the save (`hmac`).** It's a new concept, so save it for a fresh day. The shop gives it a real motive: a gold-999 save now *buys* a sword. Open by logging and fixing the bool cheat (`isinstance(True, int)` is `True`).
-> - **Bandit 18 → 19 onward.** The 7-day push triggers on 12-16.
-> - **Bash track (untouched since 10-20):** loginwatch increment 12, `install.sh`, drills first.
+> - **bandit.sh step 4, `save`.** It **replaces** the old line instead of appending, a spec change he won by argument (see [SPEC.md](bash-track/bandit-login/SPEC.md)). Uses `read -rsp`, then `grep -v` into a temp file, then `mv`, then `chmod 600`. Quote the ssh line first. **This finishes Bash L2.**
+> - **cheat.sh, then hackgame Act 2c (`hmac`).** The rig reports **missed** on every tamper, then signing flips them to **caught**. Open with the bool cheat.
+> - **Bandit 21 → 22.** The 7-day push triggers on 12-19.
 >
 > *Still deferred: the Transformation retention check.*
 
@@ -20,9 +20,20 @@
 
 **Review #3, 2026-12-08: 🔴 RED.** Next review: **2026-12-22**.
 
-1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 (**met**)
+1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 ✅ s40 (**met, and exceeded**)
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
-3. sectools private backup: declined. **hackgame lives in this repo, so it's backed up with every session commit.**
+3. sectools private backup: declined. **hackgame and bandit.sh live in this repo, so they're backed up with every session commit.**
+
+---
+
+## Session 40 (2026-12-12): Bandit 18 → 21, then bandit.sh
+
+**About 120 minutes: 110 planned plus a 20-minute extension he asked for.** His pick was Bandit plus Bash, but not loginwatch.
+
+- **Bandit 18 → 21.** Running a remote command over ssh to get past `.bashrc`. Setuid. Then the `nc` listener, where he named his own mistake: *"I thought it was connecting to something to read from it."* That led to reverse shells.
+- **bandit.sh** (his second-ever Bash script): started with a typed drill, then steps 1–3 green. `./bandit.sh 21` now logs straight in, and the password goes through `SSHPASS`, never through ssh's arguments.
+- **He questioned the design twice and changed it once.** First, why the store lives outside the repo: the repo is public, so code goes in and secrets stay out. Second, why `tail`. He then argued that `save` should **replace** rather than append, and the spec was changed by argument.
+- **Parked:** `mklevel.sh`, a Bandit-level generator. He sees it as part of the same AI challenge-generator family as the pcap idea. **Queued:** `cheat.sh`, the Bash lane for hackgame.
 
 ---
 
@@ -67,8 +78,8 @@
 | Track | Level | Status |
 |---|---|---|
 | Python | L2 (in progress) | Last active 2026-12-11: **hackgame** shop build. Acts 1–2b + shop done. |
-| Bash | L2 (in progress) | 1 of 2 script challenges done. **Increment 12 (`install.sh`)** is the gate, unspecified, and starts with drills. |
-| Linux CLI (Bandit) | **level 17 solved** | at bandit18; 18 → 19 next |
+| Bash | L2 (in progress) | Last active 2026-12-12. **bandit.sh** steps 1–3 green, and `save` (step 4) finishes script challenge 2 of 2. loginwatch is on hold at his request. |
+| Linux CLI (Bandit) | **level 20 solved** | at bandit21; 21 → 22 next |
 | Concepts | Archived | Reinstatable |
 | Scenarios | Locked | Unlocks on Python L2 + Bash L2 |
 
@@ -76,13 +87,15 @@
 
 | ID | Track | What | Retest |
 |---|---|---|---|
-| WP006 | bash | Script authoring, quoting / word splitting | No date. Tested by the next Bash build. |
+| WP006 | bash | Script authoring, quoting / word splitting | No date. s40 was mixed: quoting holds where he's been burned before and slips on new kinds of line. Tested again by bandit.sh step 4. |
 
 ## Builds
 
 - **`hackgame`** (`projects/hackgame/`): Acts 1, 2a, 2b and the **shop build** done. 2c (signing) next, then client/server on his own server, then a memory scanner.
-- **Parked idea (his):** pcap challenge generator. Raise it when he wants to go deep on Wireshark.
-- **`loginwatch`**: increment 11 complete, 136 tests across the suite. Increment 12 next, when he picks Bash.
+- **Parked ideas (his):** pcap challenge generator, plus an AI Bandit-level generator, which he sees as the same family. Raise them when he wants to go deep.
+- **`bandit.sh`** (`bash-track/bandit-login/`): steps 1–3 done, `save` next. His own daily-use tool.
+- **`cheat.sh`** (queued): Bash attack rig against hackgame saves, to run before Act 2c.
+- **`loginwatch`**: increment 11 complete. **On hold at his request (12-12).**
 - **`passcheck`**: finished, 88 tests. Nothing reopens unless he asks.
 - **Coming, early 2027:** his cat-monitor sensor home lab.
 
@@ -95,13 +108,14 @@
 - [x] `passcheck` end to end · first Bash script · first no-hint Bash *(2026-10-20)*
 - [x] **First service identified by version scan before sending a credential: Bandit 16, his own question** *(2026-12-08)*
 - [x] **First game built from scratch and cheated by its own author** *(2026-12-09)*
-- [x] Bandit 17
+- [x] Bandit 17 · **Bandit 20**
+- [x] **First Bash tool built for his own daily use: bandit.sh** *(2026-12-12)*
 - [ ] Lab VM installed · Scenarios unlocked · all active tracks at Level 3
 
 ## Portfolio Stats
 
-- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 18** (0 → 17)
-- Sessions: **39** · Hours: **~44.25** · **Cross-track connections: 27**
+- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 21** (0 → 20)
+- Sessions: **40** · Hours: **~46.25** · **Cross-track connections: 29**
 - **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
 
 ## Lab Status

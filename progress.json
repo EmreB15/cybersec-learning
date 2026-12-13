@@ -2,8 +2,8 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-12-11",
- "session_count": 39,
+ "last_session": "2026-12-12",
+ "session_count": 40,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
@@ -219,9 +219,17 @@
    ],
    "current_challenge": null,
    "current_challenge_text": null,
-   "last_active": "2026-10-20",
+   "last_active": "2026-12-12",
    "last_active_note": "Bash TRACK challenges last active 2026-05-10. Linux CLI work is more recent and runs in the wargames/CTF lanes - Bandit 2026-10-09, picoCTF 2026-10-09 - which is why dashboard.md reads 2026-10-09. Both are true; the track's own challenges are the stale number and Increment 11 (run-daily.sh) is still the Bash L2 gate on Scenarios.",
-   "level_2_complete_criteria": "2 script challenges done cleanly. STATUS 2026-10-19: 1 of 2 done - loginwatch increment 11a (run-daily.sh), marked completed-with-full-assistance at HALF WEIGHT because Tier 6 was reached. Second script challenge is loginwatch increment 12 (install.sh), which is also the 2026-10-23 retest vehicle for WP006. Bash L2 completing is what unlocks Scenario missions, together with Python L2."
+   "level_2_complete_criteria": "2 script challenges done cleanly. STATUS 2026-10-19: 1 of 2 done - loginwatch increment 11a (run-daily.sh), marked completed-with-full-assistance at HALF WEIGHT because Tier 6 was reached. Second script challenge is loginwatch increment 12 (install.sh), which is also the 2026-10-23 retest vehicle for WP006. Bash L2 completing is what unlocks Scenario missions, together with Python L2.",
+   "in_progress": {
+    "id": "bash-L2-bandit-login",
+    "title": "bandit.sh",
+    "spec": "bash-track/bandit-login/SPEC.md",
+    "started": "2026-12-12",
+    "status": "steps 1-3 green (args, lookup, sshpass login; rows 1-4, 8 pass, verified by tutor - lands as bandit21). Step 4 'save' next: REPLACE not append (his argued spec change, 12-12): read -rsp, grep -v every other line + new line -> temp file -> mv; chmod 600. Also quote the ssh line.",
+    "counts_toward": "Bash L2 script challenge 2 of 2"
+   }
   },
   "concepts": {
    "level": 1,
@@ -436,6 +444,12 @@
      "session": 35,
      "verdict": "mixed - do not reset, retest 2026-10-23 stands",
      "detail": "FIXED where previously burned: 11b line 17 put $CODE INSIDE the double-quote pair unprompted, which is the exact by-accident mistake from session 34's line 5. NOT GENERALISED: 11c left `> $REPORT_PATH` and `cat $REPORT_PATH` unquoted (shellcheck SC2086) - a variable used as a redirect target or command argument is a position he had not seen. Flagged 🟡 in review. Three typed drill scripts (args.sh, compare.sh, branch.sh) preceded this and the args.sh drill is what fixed the first half."
+    },
+    {
+     "date": "2026-12-12",
+     "session": 40,
+     "verdict": "mixed - still active, tested again by bandit.sh step 4",
+     "detail": "Drill-first (typed room.sh, predicted all 3 rows right). Left $PASS_FILE unquoted in grep, fixed when flagged. Then wrote the ssh line unquoted (bandit$level@$HOST -p $PORT) although the brief said quote each one. Safe only because his =~ digit check constrains $level - validation is carrying the quoting."
     }
    ],
    "severity": "moderate",
@@ -839,6 +853,19 @@
     3
    ],
    "note": "Build self-served. Two design questions: 'best way' to print after the refactor (decided for him in plain English) and 'what is the xp_gained fix' (Tier 3 plain-English steps). No code handed over."
+  },
+  {
+   "date": "2026-12-12",
+   "session": 40,
+   "track": "linux-cli+bash",
+   "challenge": "Bandit 18->21; bandit.sh steps 1-3",
+   "tiers_used": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "note": "Bandit 18: Tier 1, then .bashrc/interactive shell taught directly; found ssh's [command] from the usage line himself. 19: setuid taught directly; said he was closer than he realised. 20: Tier 1 -> Tier 2 (you are the server, nc -l), two-tab layout given; then direct debugging help (listener on laptop / which tab to type in); first run missed the password in tab 1, redone. bandit.sh: asked for a lot more help on his 2nd-ever script -> typed room.sh drill (Tier 5 shape). Pipeline: Tier 5 parallel (prices.txt). sshpass line: Tier 4 (three edits to one line)."
   }
  ],
  "cross_track_links": [
@@ -1084,6 +1111,24 @@
    ],
    "concept": "byte packing / hex layout",
    "context": "Transformation's (a<<8)+b is two bytes side by side - the same layout xxd shows (bandit12). In hex, //256 and %256 are just 'left two digits' and 'right two digits'."
+  },
+  {
+   "date": "2026-12-12",
+   "tracks": [
+    "linux-cli",
+    "python"
+   ],
+   "concept": "client/server direction; reverse shell",
+   "context": "bandit20->21: he assumed the client is the side that reads. Data flows both ways once connected; attacker-listens/victim-connects-out is a reverse shell. Same shape as hackgame Act 3 client/server."
+  },
+  {
+   "date": "2026-12-12",
+   "tracks": [
+    "bash",
+    "python"
+   ],
+   "concept": "code in repo, secrets outside it",
+   "context": "bandit.sh store at ~/.bandit_passwords (600, outside the public repo) - same separation as .env in a Python project. His question: 'why not in the bandit-login dir?'"
   }
  ],
  "session_log": [
@@ -1702,6 +1747,17 @@
    ],
    "summary": "Light session by his request (no new concepts). He picked the hackgame feature build over Bandit. Spec locked in SPEC.md before coding: shop, potions, sword, orcs, 6-key validator, 13-row frozen table. Step 1: his old 4-key save passed the old validator and then KeyError'd in show_status - the 'feature shipped, defence didn't' gap, hit for real. He argued two spec points: exact orc/goblin probabilities (wording clarified) and the sword floor 1 -> 0 ('a block of 3 should stop a hit of 2'). Accepted and dated in the spec. First submission: all shop/potion/validator rows passed, but the sword ignored goblins because hit logic was copied three times. Refactored to pick-monster-then-one-block, which fixed goblins structurally, but dropped the fight prints (regression, caught by harness). Fixed. Then he coupled XP to display text ('A goblin'); xp_gained fix applied after a plain-English walkthrough. He explained the article ('An orc') was why he stored display text, which is fine once logic doesn't read it. Build passed: 0 silent fights, goblin 0-7 / orc 0-12 with sword, never negative. Ended early at his request, in a good mood. Parked his own project idea: AI-generated Wireshark/pcap challenges with background traffic, open-source for students.",
    "ended_well": true
+  },
+  {
+   "date": "2026-12-12",
+   "session": 40,
+   "duration_minutes": 120,
+   "planned_minutes": 110,
+   "tracks": [
+    "linux-cli",
+    "bash"
+   ],
+   "summary": "His pick: Bandit + Bash, but not loginwatch ('find a different way'). Offered three Bash ideas: bandit.sh (chosen), mklevel.sh (parked beside the pcap generator as an AI challenge-generator family), cheat.sh (queued as the hackgame Bash lane before Act 2c). Bandit 18->21: remote command over ssh, setuid, nc listener; named his own misconception ('I thought it was connecting to something to read from it'); missed the bandit21 password in tab 1 first time, redone. bandit.sh: asked for much more help (2nd-ever script) -> typed room.sh drill, then steps 1-3 green; asked why the store lives outside the repo and why tail - then argued save should REPLACE, not append; spec changed by argument. 20-min extension, his ask."
   }
  ],
  "checkpoints_reached": [
@@ -1763,6 +1819,10 @@
   {
    "checkpoint": "First session where his OWN method change (split one level at a time, proposed 2026-10-19) was applied to a new problem and measured - 6a/6b/6c in 43 minutes, three green lights, three commits",
    "date": "2026-10-19"
+  },
+  {
+   "date": "2026-12-12",
+   "checkpoint": "First Bash tool built for his own daily use (bandit.sh logs him in)"
   }
  ],
  "totals": {
@@ -1770,13 +1830,13 @@
   "challenges_attempted_unfinished": 2,
   "writeups_generated": 11,
   "writeups_archived": 11,
-  "cross_track_connections": 27,
-  "total_hours": 44.25,
+  "cross_track_connections": 29,
+  "total_hours": 46.25,
   "weak_points_mastered": 2,
   "ctf_flags_captured": 20,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75. + 1.5 (s39, 22:11-~23:40, MEASURED) = 44.25.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75. + 1.5 (s39, 22:11-~23:40, MEASURED) = 44.25. + 2.0 (s40, 22:10-~00:10, MEASURED, 20-min extension he asked for) = 46.25.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1922,7 +1982,7 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "NEXT SESSION: day not named. Head-of-year review #4 due 2026-12-22 (Fable first). Target of 4 sessions by 12-22 is MET (s36-s39). s39 was light and ended well. Offer his pick of: (a) hackgame Act 2c, signing the save with hmac. This is a NEW concept, so give it a fresh day. The shop gives it a real motive: a gold-999 save now BUYS a sword. Open by adding the bool cheat (isinstance(True, int)) to CHEATS.md and fixing it. (b) Bandit 18->19 onward. Last touched 12-09, so the 7-day push triggers on 12-16. (c) Bash track (untouched since 10-20): loginwatch increment 12 install.sh, drills first. Still deferred: Transformation retention check (decode one char by hand).",
+ "pickup_note": "NEXT SESSION: day not named. Head-of-year #4 due 2026-12-22 (Fable first). His pick of: (a) bandit.sh step 4: `save` REPLACES (his argued change, in SPEC.md): read -rsp, grep -v + temp file + mv, chmod 600; quote the ssh line first. Finishes Bash L2 script 2 of 2. (b) cheat.sh then hackgame Act 2c (hmac): rig reports 'missed', signing flips it to 'caught'. Open with the bool cheat. (c) Bandit 21->22 (push triggers 12-19). Deferred: Transformation retention check.",
  "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {
@@ -2207,9 +2267,9 @@
   "bandit": {
    "platform": "OverTheWire Bandit — https://overthewire.org/wargames/bandit/",
    "purpose": "Linux CLI fluency gym. Self-directed, runs in parallel with project work; builds the grep/find/awk/permissions/pipes muscle that speeds up everything else.",
-   "status": "bandit17->18 SOLVED 2026-12-09 (s37, diff of passwords.old/.new). Logged into bandit18 and got 'Byebye !' - .bashrc logs you out; that is the 18->19 puzzle, not started. History: 0->6 s21, 6->11 s24, 11->13 s29, 13->16 s32, 15->16 redone s36, 16->18 s36-37.",
-   "current_level": 18,
-   "last_touched": "2026-12-09",
+   "status": "bandit20->21 SOLVED 2026-12-12 (s40). 18->19 ssh remote command; 19->20 setuid bandit20-do; 20->21 nc listener + suconnect. Now at bandit21; 21->22 next.",
+   "current_level": 21,
+   "last_touched": "2026-12-12",
    "notes_log": "external/bandit-notes.md",
    "legal": "Authorized — OverTheWire issues the credentials; the game is the point. No CMA concern.",
    "diversion_rule": "See CLAUDE.md Program Amendments 'Wargame diversions'. Tutor PROACTIVELY pushes Bandit (states it, doesn't just offer) when: >=7d since last touch, OR short/low-energy session, OR a Linux-CLI gap surfaced last session. Floor ~1 in 5 sessions is Linux-CLI so the 70/30-Python project doesn't starve Linux fluency. User explicitly asked to be pushed to this ('push me away and say go do some linux wargames').",
@@ -2364,6 +2424,20 @@
    "by": "Emre",
    "status": "parked at his request - do not quiz",
    "idea": "AI-generated Wireshark captures with something to find/solve; later add background traffic for difficulty; open-source for other students. Raise when he wants to go deep on Wireshark."
+  },
+  {
+   "date": "2026-12-12",
+   "name": "mklevel / AI Bandit-style level generator",
+   "by": "Emre (offered by tutor as a Bash lane)",
+   "status": "parked beside the pcap generator - same family; do not shrink into a small Bash task without asking",
+   "idea": "Generate Linux wargame levels (hidden files, hostile filenames, encoding layers) with random passwords; AI-generated later."
+  },
+  {
+   "date": "2026-12-12",
+   "name": "cheat.sh",
+   "by": "tutor, liked by Emre",
+   "status": "queued - hackgame Bash lane, run BEFORE Act 2c",
+   "idea": "jq-tampered saves thrown at is_valid_save in a loop, report caught/missed via exit codes; after hmac every row should flip to caught."
   }
  ]
 }

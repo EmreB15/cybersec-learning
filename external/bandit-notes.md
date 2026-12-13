@@ -80,3 +80,10 @@ Flag capture is not the criterion. Tool recall is.
 **Finding flags you don't know the name of:** search for what you want to find out (`grep -i service`), not the answer you hope for. Skim `--help`'s CAPITAL headings first.
 
 **The key:** 31790 returns an RSA private key. Saved to `overthewire/bandit17.key`. SSH rejected it at `0664` (others can read it). Digits are owner/group/others; 4=read, 2=write, 1=execute. **`chmod 600`, not `chmod -600`**: a leading `-` *removes* those bits, which locked him out of his own key (`Permission denied` instead of `bad permissions`).
+
+2026/12/12  bandit18→19, 19→20, 20→21 (session 40). *(logged by the tutor)*
+
+**18→19: `.bashrc` logs you out.** `.bashrc` runs when bash starts an **interactive** shell, the kind with a prompt. You don't need a prompt, only one command's output. Anything after the hostname is run remotely instead of a login shell: `ssh user@host -p 2220 <command>`. Found from the usage line of bare `ssh`. **Quoting trap:** `ssh host ls | grep x` runs `grep` on *your* machine. Quote the whole remote command: `ssh host 'ls | grep x'`.
+**19→20: setuid.** A program normally runs as whoever starts it. A setuid one (`s` in place of the owner's `x` in `ls -l`) runs as the file's **owner**. `bandit20-do` is owned by bandit20, so whatever it runs, it runs as bandit20. Real world: `passwd` is setuid root, and a buggy setuid-root program is a privilege-escalation path.
+**20→21: you are the server.** *His words: "I thought it was connecting to something to read from it."* `suconnect` is a client. You start the listener (`nc -l <port>`) in tab 1 and run `suconnect <port>` in tab 2, with **both tabs on the Bandit server** (`localhost` means *that* machine). Type the bandit20 password into **tab 1**. The bandit21 password comes back in **tab 1**. Once a connection is open, data goes both ways. Attacker listens, victim connects out: that's a **reverse shell**.
+**Stumpers:** a listener started on the laptop gave "could not connect". The first run worked, but he read tab 2's "sending next password" and missed the password in tab 1, so he redid it.
