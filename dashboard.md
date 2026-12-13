@@ -5,7 +5,7 @@
 
 ## Pickup Here
 
-> **Next session: day not named.** Head-of-year review #4 is due **12-22**, and Fable goes first.
+> **Next session: Monday 12-14.** Daily target: 30+ minutes counts as a session, 2 hours is the ideal. Head-of-year review #4 is due **12-22**, and Fable goes first.
 >
 > **His pick of:**
 > - **bandit.sh step 4, `save`.** It **replaces** the old line instead of appending, a spec change he won by argument (see [SPEC.md](bash-track/bandit-login/SPEC.md)). Uses `read -rsp`, then `grep -v` into a temp file, then `mv`, then `chmod 600`. Quote the ssh line first. **This finishes Bash L2.**
