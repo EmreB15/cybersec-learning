@@ -1,18 +1,19 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-13 — Session 41. Six days running. Came in very low on energy, did Bandit 21 → 23 anyway.*
+*Last updated: 2026-12-14 — Session 42. Seven days running. Low energy, ended early, and bandit.sh was reset.*
 
 ---
 
 ## Pickup Here
 
-> **Next session: Monday 12-14.** Daily target: 30+ minutes counts as a session, 2 hours is the ideal. Head-of-year review #4 is due **12-22**, and Fable goes first.
+> **Next session: Tuesday 12-15.** Daily target: 30+ minutes counts. Head-of-year review #4 is due **12-22**, and Fable goes first.
 >
 > **His pick of:**
-> - **bandit.sh step 4, `save`.** It **replaces** the old line instead of appending, a spec change he won by argument (see [SPEC.md](bash-track/bandit-login/SPEC.md)). Uses `read -rsp`, then `grep -v` into a temp file, then `mv`, then `chmod 600`. Quote the ssh line first. **This finishes Bash L2.**
-> - **cheat.sh, then hackgame Act 2c (`hmac`).** The rig reports **missed** on every tamper, then signing flips them to **caught**. Open with the bool cheat.
-> - **Bandit 23 → 24.** You write a script for cron to run, so do this one with a clear head. The 7-day push triggers on 12-20.
+> - **bandit.sh step 4, `save`, from scratch.** The script was reset to the s40 version at his request. The tutor gives the whole save block as **one short numbered list up front**, then he types. No asides about theory.
+>   - *His open design point:* `save` as a flag (`./bandit.sh -s 22`, using `getopts`) instead of a subcommand. Offer it, and let him argue it.
+> - **cheat.sh, then hackgame Act 2c (`hmac`).**
+> - **Bandit 23 → 24.** You write a script for cron to run, so do it with a clear head.
 >
-> *Still deferred: the Transformation retention check.*
+> *Password store fixed 12-14. Backup at `~/.bandit_passwords.bak`.*
 
 ---
 
@@ -23,6 +24,16 @@
 1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 ✅ s40 (**met, and exceeded**)
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
 3. sectools private backup: declined. **hackgame and bandit.sh live in this repo, so they're backed up with every session commit.**
+
+---
+
+## Session 42 (2026-12-14): password-store bug found, bandit.sh reset
+
+**About 20 of 30 minutes.** Low energy for the second night in a row. Ended early at his request.
+
+- **His bug report:** his first `>>` append to the password store landed on an existing line. The cause was a missing final newline: the file had been edited by hand, and `>>` never starts a new line on its own. The level on the joined line couldn't be found with `grep "^NN "`. **He fixed the file, and it was verified clean** without printing any secrets.
+- **bandit.sh step 4:** he quoted the ssh line and wrote the `if`/`else` himself. He asked whether `-eq` works on strings (it doesn't: it silently treats words as 0). He objected to checking `save` twice and proposed a flag design instead, which is logged.
+- **Tutor error:** I promised plain steps, then buried them in explanation. He called it out, and **the script was reset at his request.** Next time, give the full list up front.
 
 ---
 
@@ -125,7 +136,7 @@
 ## Portfolio Stats
 
 - Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 21** (0 → 20)
-- Sessions: **40** · Hours: **~46.25** · **Cross-track connections: 29**
+- Sessions: **42** · Hours: **~46.95** · **Cross-track connections: 29**
 - **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
 
 ## Lab Status

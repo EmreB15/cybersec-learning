@@ -2,8 +2,8 @@
  "schema_version": "3.0",
  "user": "Emre",
  "started_date": "2026-04-27",
- "last_session": "2026-12-13",
- "session_count": 41,
+ "last_session": "2026-12-14",
+ "session_count": 42,
  "head_of_year_review": {
   "role": "Program-level trajectory review, distinct from the teacher's per-session work. Metaphor set by user 2026-07-23: teacher = Opus tutor (in-session — hint tiers, code review, weak points); head of year = Fable (steps back across weeks to judge the arc). See CLAUDE.md 2026-07-23 amendment.",
   "conducted_by": "fable-agent",
@@ -1768,6 +1768,17 @@
     "linux-cli"
    ],
    "summary": "Arrived very low energy, offered to skip; came anyway to protect the streak ('once i miss one day it starts a knock on effect'). Low-thought Bandit diversion per rule (b). 21->22 (cron.d trail; one nudge: cat the path after >, copy-paste the random name) and 22->23 (md5sum explained in one sentence; recomputed filename with bandit23). Logged in via his own bandit.sh; saved passwords with read -rs (preview of step 4's read -rsp). Stopped early at a clean point, 23->24 needs scripting. 6th consecutive day."
+  },
+  {
+   "date": "2026-12-14",
+   "session": 42,
+   "duration_minutes": 20,
+   "planned_minutes": 30,
+   "tracks": [
+    "bash"
+   ],
+   "summary": "Low energy again (7th consecutive day). Opened with a real bug he had spotted: his first >> append to ~/.bandit_passwords landed on an existing line. Cause: the file was missing its final newline (hand-edited in VS Code), and >> never starts a new line. Line 3 held two entries, so grep '^NN ' could not find the second level. He split it by hand; the store was then verified clean without printing secrets (5 lines, levels 19-23, 32 characters each, final newline, 600, backup made). bandit.sh step 4: quoted the ssh line (WP006 item), wrote the if/else level selection himself (missing fi), asked whether -eq works for strings (taught: no, it silently treats words as 0), objected to checking \"$1\" == \"save\" twice and proposed a flag (-s) design instead (logged as a getopts spec-change idea). He got lost on read and the temp-file rewrite. TUTOR ERROR: promised plain numbered steps, then delivered a growing pile of explanation (flag theory, a corrected line-3 claim, a why-not-write-in-place aside) on a tired night. He called it out ('you have found a way to make it extra confusing') and asked for the script to be reset. bandit.sh reverted to the s40 commit at his request. The password-store repair was kept. Close, his words: 'When i come back tomorrow i want this step to be easier to follow and understand you are trying to make it harder when it doesnt need to be.'",
+   "ended_well": false
   }
  ],
  "checkpoints_reached": [
@@ -1841,12 +1852,12 @@
   "writeups_generated": 11,
   "writeups_archived": 11,
   "cross_track_connections": 29,
-  "total_hours": 46.6,
+  "total_hours": 46.95,
   "weak_points_mastered": 2,
   "ctf_flags_captured": 20,
   "loginwatch_increments_done": 12.5,
   "loginwatch_tests_passing": 31,
-  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75. + 1.5 (s39, 22:11-~23:40, MEASURED) = 44.25. + 2.0 (s40, 22:10-~00:10, MEASURED, 20-min extension he asked for) = 46.25. + 0.35 (s41, 23:09-~23:30, MEASURED, low-energy Bandit) = 46.6.",
+  "total_hours_note": "CORRECTED 2026-10-17: field read 26.3 while dashboard.md read ~29.3. Session 30's ~3h transcript estimate had never been added. 26.3 + 3.0 (s30, estimated) + 2.0 (s31, MEASURED - first measured duration in six sessions) = 31.3. + 2.4 (s32, MEASURED - 22:29 to 00:53 BST: a stated 90 minutes, a 20-minute extension he asked for, and 36 minutes of tutor-caused overrun past that) = 33.7. + 2.0 (s33, MEASURED - 17:12 to 19:12 BST, a stated 120 minutes locked ON TIME) = 35.7. + 0.8 (s34, MEASURED - 22:08 to ~22:58 BST, ended early at his request against a stated 120 minutes) = 36.5. + 1.4 (s35, 81 min, missed in the field) + 1.1 (s36, 22:44-23:52, MEASURED) = 39.0. + 1.75 (s37, 22:07-~23:52, MEASURED) = 40.75. + 2.0 (s38, 22:03-00:03, MEASURED) = 42.75. + 1.5 (s39, 22:11-~23:40, MEASURED) = 44.25. + 2.0 (s40, 22:10-~00:10, MEASURED, 20-min extension he asked for) = 46.25. + 0.35 (s41, 23:09-~23:30, MEASURED, low-energy Bandit) = 46.6. + 0.35 (s42, 22:05-~22:25, MEASURED, ended early at his request, bandit.sh reset) = 46.95.",
   "passcheck_tests_passing": 88,
   "passcheck_increments_done": 9,
   "passcheck_tests_frozen": 111,
@@ -1992,7 +2003,7 @@
    "notes": "30-line synthetic SSH auth log on web-prod-01, all entries May 24 single-day, spanning hours 03/07/11/14/18/22 to test multi-hour grouping if desired (today's brief did not require it). 26 Failed + 4 Accepted lines. Failed brute-force IPs: 45.95.169.84=4 (03:xx, admin+oracle, password-spray shape), 193.32.162.157=2 (07:xx, postgres), 89.248.165.74=1 (11:xx, test), 218.92.0.142=8 (14:xx, root, sustained burst), 171.25.193.78=4 (18:xx, multiple usernames git/jenkins/nginx/ubuntu, password-spray shape), 152.32.146.215=7 (22:xx, admin, sustained burst with one Accepted-emre at 22:17 interleaved). Accepted lines: 10.0.0.15 deploy ×2, 10.0.0.20 emre ×2. Tutor-key verified pre-delivery: First Failed = 'May 24 03:15:22', Last Failed = 'May 24 22:20:18'. Used 2026-05-24 — passed (WP004 mastered)."
   }
  },
- "pickup_note": "NEXT SESSION: 2026-12-14 (Mon). Daily target: >=30 min counts, 2h ideal. Head-of-year #4 due 2026-12-22 (Fable first). His pick of: (a) bandit.sh step 4: `save` REPLACES (his argued change, in SPEC.md): read -rsp (he used read -rs on 12-13 already), grep -v + temp file + mv, chmod 600; quote the ssh line first. Finishes Bash L2 script 2 of 2. (b) cheat.sh then hackgame Act 2c (hmac). (c) Bandit 23->24: write a script for cron to run (clear-head level). Deferred: Transformation retention check.",
+ "pickup_note": "NEXT SESSION: 2026-12-15 (Tue). Daily target: >=30 min counts. Head-of-year #4 due 2026-12-22 (Fable first). bandit.sh is reset to the s40 version, so step 4 starts fresh. If he picks it: give the whole save block as ONE short numbered list up front, then let him type; no theory asides on a low-energy night. His open design point: save as a flag (-s) via getopts instead of a subcommand. Raise it as an option, don't decide it for him. Other picks: cheat.sh then hackgame Act 2c; Bandit 23->24 (cron script, clear head). Password store fixed 12-14 (backup at ~/.bandit_passwords.bak).",
  "last_weekly_summary": "2026-12-08",
  "program_decisions": [
   {
@@ -2448,6 +2459,13 @@
    "by": "tutor, liked by Emre",
    "status": "queued - hackgame Bash lane, run BEFORE Act 2c",
    "idea": "jq-tampered saves thrown at is_valid_save in a loop, report caught/missed via exit codes; after hmac every row should flip to caught."
+  },
+  {
+   "date": "2026-12-14",
+   "name": "bandit.sh save as a flag",
+   "by": "Emre",
+   "status": "open spec-change idea, his argument",
+   "idea": "Use ./bandit.sh -s 22 (getopts) instead of the 'save' subcommand. He disliked checking \"$1\" == \"save\" twice. Taught: flag parsing still sets a variable and branches later, but the design choice is his to argue."
   }
  ]
 }
