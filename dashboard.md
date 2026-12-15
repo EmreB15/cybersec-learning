@@ -1,19 +1,19 @@
 # Cybersecurity Training Dashboard
-*Last updated: 2026-12-14 — Session 42. Seven days running. Low energy, ended early, and bandit.sh was reset.*
+*Last updated: 2026-12-15 — Session 43. Eight days running. bandit.sh finished; the brief shape changes next session.*
 
 ---
 
 ## Pickup Here
 
-> **Next session: Tuesday 12-15.** Daily target: 30+ minutes counts. Head-of-year review #4 is due **12-22**, and Fable goes first.
+> **Next session: Wednesday 12-16.** Daily target: 30+ minutes counts. Head-of-year review #4 is due **12-22**, and Fable goes first.
+>
+> **New brief shape (his request, 12-15):** state the goal and the test, then he tries first. The brief opens with *"you've already been shown: …"*. **Any new concept is taught at the start, never mid-task.** Replies stay short.
 >
 > **His pick of:**
-> - **bandit.sh step 4, `save`, from scratch.** The script was reset to the s40 version at his request. The tutor gives the whole save block as **one short numbered list up front**, then he types. No asides about theory.
->   - *His open design point:* `save` as a flag (`./bandit.sh -s 22`, using `getopts`) instead of a subcommand. Offer it, and let him argue it.
-> - **cheat.sh, then hackgame Act 2c (`hmac`).**
-> - **Bandit 23 → 24.** You write a script for cron to run, so do it with a clear head.
+> - **cheat.sh:** a Bash script that attacks his own hackgame saves. It would **close Bash L2** (currently 1.5 of 2), and hackgame Act 2c (`hmac`) comes after it.
+> - **Bandit 23 → 24:** write a script for cron to run. Needs a clear head.
 >
-> *Password store fixed 12-14. Backup at `~/.bandit_passwords.bak`.*
+> *bandit.sh is finished. The write-up template is ready for him: [writeups/bash-L2-bandit-sh-2026-12-15.md](writeups/bash-L2-bandit-sh-2026-12-15.md).*
 
 ---
 
@@ -24,6 +24,17 @@
 1. **Four sessions of 30+ minutes by 12-22, never more than 7 days apart.** ✅ s36 ✅ s37 ✅ s38 ✅ s39 ✅ s40 (**met, and exceeded**)
 2. Pickup note ≤150 words, lapsed queue deleted. ✅ done 12-08
 3. sectools private backup: declined. **hackgame and bandit.sh live in this repo, so they're backed up with every session commit.**
+
+---
+
+## Session 43 (2026-12-15): bandit.sh finished
+
+**About 25 of 40 minutes.** Ended early because the build was done. Eighth day in a row.
+
+- **`save` works, and all 8 spec rows pass.** Checked: saving level 99 twice leaves one line holding the newer value, the store is still `600`, the other levels are untouched, and no temp files are left. The fake 99 entry was removed afterwards.
+- **His strongest piece:** the mode switch compares against `save` once, and the existing number check covers both modes. That solves the objection he raised in s42.
+- **What cost him:** redirection. `mv "$tmp" > "$PASS_FILE"` would have emptied the store before `mv` ran, and `grep` with no `>` would have printed passwords to the screen. Both were caught before the script ran.
+- **His verdict on the phase:** *"terrible for the past 2 sessions. I dont feel like im learning here."* It had become transcription: a numbered list plus line-by-line fixes. **The brief shape changes from next session** (see Pickup).
 
 ---
 
@@ -81,26 +92,13 @@
 
 ---
 
-## Session 37 (2026-12-09): Bandit 17 → 18, then hackgame Acts 1, 2a, 2b
-
-**~105 of 120 minutes.** Ended on a pass.
-
-- **Bandit:** logged in as bandit17 with the key, then solved 17 → 18 with `diff`. bandit18's `Byebye !` is the next puzzle.
-- **hackgame, his pick:** build your own game, cheat it, defend it, cheat the defence. Every target is his own.
-  - **Act 1:** a playable terminal game from nothing in ~50 minutes, in 5 green steps: state dict, loop, random explore, rest and death, JSON save. Made `GOLD_TO_REST` a constant unprompted.
-  - **Act 2a, cheat hunt:** 5 distinct finds, including **save-scumming** written up as a proper reproduction.
-  - **Act 2b, validation:** all 11 frozen test saves pass with zero tracebacks. **His own predict-then-run test caught his `<` vs `<=` bug.**
-- **What cost him:** `json.dump(f.write(...))`, two tools doing one job. The crashed attempt left an empty `save.json` in the wrong folder, which taught that `"w"` empties the file on open and that relative paths follow the working directory.
-
----
-
 ## Track Progress
 
 | Track | Level | Status |
 |---|---|---|
 | Python | L2 (in progress) | Last active 2026-12-11: **hackgame** shop build. Acts 1–2b + shop done. |
-| Bash | L2 (in progress) | Last active 2026-12-12. **bandit.sh** steps 1–3 green, and `save` (step 4) finishes script challenge 2 of 2. loginwatch is on hold at his request. |
-| Linux CLI (Bandit) | **level 20 solved** | at bandit21; 21 → 22 next |
+| Bash | L2 (in progress, **1.5 of 2**) | Last active 2026-12-15. **bandit.sh finished** at full weight. run-daily counts half weight, so one more script closes L2. cheat.sh is the candidate. |
+| Linux CLI (Bandit) | **level 22 solved** | at bandit23; 23 → 24 next |
 | Concepts | Archived | Reinstatable |
 | Scenarios | Locked | Unlocks on Python L2 + Bash L2 |
 
@@ -108,14 +106,14 @@
 
 | ID | Track | What | Retest |
 |---|---|---|---|
-| WP006 | bash | Script authoring, quoting / word splitting | No date. s40 was mixed: quoting holds where he's been burned before and slips on new kinds of line. Tested again by bandit.sh step 4. |
+| WP006 | bash | Script authoring, quoting / word splitting | No date. **s43 positive:** every variable in the new save block was quoted without prompting. |
 
 ## Builds
 
 - **`hackgame`** (`projects/hackgame/`): Acts 1, 2a, 2b and the **shop build** done. 2c (signing) next, then client/server on his own server, then a memory scanner.
 - **Parked ideas (his):** pcap challenge generator, plus an AI Bandit-level generator, which he sees as the same family. Raise them when he wants to go deep.
-- **`bandit.sh`** (`bash-track/bandit-login/`): steps 1–3 done, `save` next. His own daily-use tool.
-- **`cheat.sh`** (queued): Bash attack rig against hackgame saves, to run before Act 2c.
+- **`bandit.sh`** (`bash-track/bandit-login/`): **finished 12-15.** Logs in and saves passwords. His own daily-use tool.
+- **`cheat.sh`** (next pick): Bash attack rig against hackgame saves, to run before Act 2c. **Would close Bash L2.**
 - **`loginwatch`**: increment 11 complete. **On hold at his request (12-12).**
 - **`passcheck`**: finished, 88 tests. Nothing reopens unless he asks.
 - **Coming, early 2027:** his cat-monitor sensor home lab.
@@ -130,14 +128,14 @@
 - [x] **First service identified by version scan before sending a credential: Bandit 16, his own question** *(2026-12-08)*
 - [x] **First game built from scratch and cheated by its own author** *(2026-12-09)*
 - [x] Bandit 17 · **Bandit 20**
-- [x] **First Bash tool built for his own daily use: bandit.sh** *(2026-12-12)*
+- [x] **First Bash tool built for his own daily use: bandit.sh** *(started 12-12, finished 12-15)*
 - [ ] Lab VM installed · Scenarios unlocked · all active tracks at Level 3
 
 ## Portfolio Stats
 
-- Write-ups archived: **11** · Track challenges: **11.5** · CTF flags: **20** · **Bandit levels cleared: 21** (0 → 20)
-- Sessions: **42** · Hours: **~46.95** · **Cross-track connections: 29**
-- **Weekly summary (12-08):** 1.1 hours over 1 session in the past 7 days, first session after a 49-day gap.
+- Write-ups archived: **11** (1 more generated, waiting for him to fill in) · Track challenges: **12.5** · CTF flags: **20** · **Bandit levels cleared: 23** (0 → 22)
+- Sessions: **43** · Hours: **~47.35** · **Cross-track connections: 29**
+- **Weekly summary (12-15):** 9.1 hours over 7 sessions (12-08 to 12-14), inside the 5–10 hour target.
 
 ## Lab Status
 
