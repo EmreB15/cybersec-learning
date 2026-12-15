@@ -7,13 +7,13 @@
 
 > **Next session: Wednesday 12-16.** Daily target: 30+ minutes counts. Head-of-year review #4 is due **12-22**, and Fable goes first.
 >
-> **New brief shape (his request, 12-15):** state the goal and the test, then he tries first. The brief opens with *"you've already been shown: …"*. **Any new concept is taught at the start, never mid-task.** Replies stay short.
+> **His ask (12-15):** back to **Python and easier work** while his mood recovers. *"I'm just really forcing myself to show up here every day even for 30 minutes."*
 >
-> **His pick of:**
-> - **cheat.sh:** a Bash script that attacks his own hackgame saves. It would **close Bash L2** (currently 1.5 of 2), and hackgame Act 2c (`hmac`) comes after it.
-> - **Bandit 23 → 24:** write a script for cron to run. Needs a clear head.
+> - **Next:** a light **hackgame feature build with no new concepts**, like the s39 shop. Offer 2–3 features and let him pick.
+> - **Brief shape:** goal + test, he tries first, opening with *"you've already been shown: …"*. Short replies.
+> - **Parked until his mood is back:** cheat.sh (closes Bash L2), Bandit 23 → 24, and Act 2c (`hmac` is a new concept).
 >
-> *bandit.sh is finished. The write-up template is ready for him: [writeups/bash-L2-bandit-sh-2026-12-15.md](writeups/bash-L2-bandit-sh-2026-12-15.md).*
+> *The bandit.sh write-up template is waiting for him: [writeups/bash-L2-bandit-sh-2026-12-15.md](writeups/bash-L2-bandit-sh-2026-12-15.md).*
 
 ---
 
